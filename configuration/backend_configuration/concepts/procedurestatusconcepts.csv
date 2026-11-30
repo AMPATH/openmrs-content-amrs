@@ -1,0 +1,5 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Fully specified name:fr,Fully specified name:es,Short name:en,Short name:fr,Short name:es,Description:en,Description:fr,Description:es,Data class,Data type,Answers
+1f924e90-f410-4ff1-a4cb-5c9145336e12,,MCL/CIEL:167153,PREPARATION,,,,,,Status of preparing something for an action such as preparing a medication for dispensing.,,,Misc,N/A,
+0ff37898-b264-4aec-a343-4a608e4bed37,,MCL/CIEL:167155,DISCONTINUED,,,,,,Procedure order was discontinued.,,,Misc,N/A,
+6aeb30ad-bdc7-419d-a89b-0d9fe7d6ce11,,MCL/CIEL:162983,ENTERED IN ERROR REPORT STATUS,,,,,,Procedure status was entered in error.,,,Misc,N/A,
+f0d47b45-8303-4cdc-a9f2-c37135a3700f,,MCL/CIEL:170800,PROCEDURE STATUS,,,,,,Status of a procedure order.,,,Question,Coded,1f924e90-f410-4ff1-a4cb-5c9145336e12;30f09797-96f0-43bc-b522-1630a9a70257;a899ea48-1350-11df-a1f1-0026b9348838;a6af455a-ae0b-40bc-b435-0b5e19a97141;0ff37898-b264-4aec-a343-4a608e4bed37;a89c1ef8-1350-11df-a1f1-0026b9348838;6aeb30ad-bdc7-419d-a89b-0d9fe7d6ce11;a899b50a-1350-11df-a1f1-0026b9348838
