@@ -1,0 +1,5 @@
+Uuid,Void/Retire,Name,Description,Parent
+9e981178-41c2-4c77-a3f8-94a6b2a3928c,,Moi University Parent Location,,
+e2ad8a76-8c93-4973-ae46-62b11393bd38,,University of Eldoret Health Centre,University of Eldoret Health Centre,
+85a72dab-2339-4fb4-8fbd-aa756f754aa0,,Moi University Hospital,,9e981178-41c2-4c77-a3f8-94a6b2a3928c
+517a6de3-93bb-4f7d-9866-d31b09dbb9e4,,MOI UNIVERSITY SCHOOL OF DENTISTRY,MOI UNIVERSITY SCHOOL OF DENTISTRY CLINICAL SERVICES,9e981178-41c2-4c77-a3f8-94a6b2a3928c
