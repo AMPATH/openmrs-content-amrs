@@ -19,7 +19,7 @@
           "questions": [
             {
               "id": "encDate",
-              "label": "Visit date:",
+              "label": "Date of review",
               "type": "encounterDatetime",
               "required": "true",
               "questionOptions": {
@@ -79,101 +79,19 @@
       ]
     },
     {
-      "label": "Patient history",
+      "label": "Patient history and examination",
       "sections": [
-        {
-          "label": "Baby details",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "babyName",
-              "label": "Baby’s name:",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "f6f82550-1d45-4174-91d2-a42ac9f5fbea",
-                "rendering": "text"
-              }
-            },
-            {
-              "id": "dateOfBirth",
-              "label": "Date of birth:",
-              "type": "obs",
-              "required": "true",
-              "questionOptions": {
-                "concept": "e4e69e0e-d4b5-4ca1-b4b3-87aa77107ec7",
-                "rendering": "date"
-              },
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                },
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(encDate) && moment(encDate).startOf('day').isBefore(moment(myValue).startOf('day'))",
-                  "message": "Date of birth must be on or before the review date."
-                }
-              ],
-              "alert": {
-                "alertWhenExpression": "!isEmpty(myValue) && !isEmpty(encDate) && !moment(encDate).startOf('day').isBefore(moment(myValue).startOf('day')) && ((postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && (moment(encDate).startOf('day').isBefore(moment(myValue).startOf('day').add(3, 'days')) || moment(encDate).startOf('day').isAfter(moment(myValue).startOf('day').add(14, 'days')))) || (postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228' && (moment(encDate).startOf('day').isBefore(moment(myValue).startOf('day').add(28, 'days')) || moment(encDate).startOf('day').isAfter(moment(myValue).startOf('day').add(42, 'days')))) || (postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146' && (moment(encDate).startOf('day').isBefore(moment(myValue).startOf('day').add(4, 'months')) || moment(encDate).startOf('day').isAfter(moment(myValue).startOf('day').add(6, 'months')))))",
-                "message": "Age on the review date is outside the selected postpartum timing. Check the dates and timing."
-              }
-            },
-            {
-              "id": "timeOfBirth",
-              "label": "Time of birth:",
-              "type": "obs",
-              "required": false,
-              "datePickerFormat": "timer",
-              "questionOptions": {
-                "rendering": "time",
-                "concept": "4bf0bdd2-4351-4f6f-bba2-581a087a955f",
-                "conceptMappings": [
-                  {
-                    "relationship": "SAME-AS",
-                    "type": "CIEL",
-                    "value": "161076"
-                  }
-                ]
-              },
-              "validators": []
-            },
-            {
-              "id": "sexOfBaby",
-              "label": "Sex:",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "a8affd38-1350-11df-a1f1-0026b9348838",
-                "rendering": "select",
-                "answers": [
-                  {
-                    "concept": "a8affc16-1350-11df-a1f1-0026b9348838",
-                    "label": "Female"
-                  },
-                  {
-                    "concept": "a8affaea-1350-11df-a1f1-0026b9348838",
-                    "label": "Male"
-                  },
-                  {
-                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
-                    "label": "Other"
-                  }
-                ]
-              }
-            }
-          ]
-        },
         {
           "label": "Danger signs",
           "isExpanded": "true",
           "questions": [
             {
               "id": "neonateDangerSigns",
-              "label": "Select all danger signs present:",
+              "label": "Select all danger signs present",
               "type": "obs",
               "questionOptions": {
                 "concept": "a8a45730-1350-11df-a1f1-0026b9348838",
-                "rendering": "multiCheckbox",
+                "rendering": "checkbox",
                 "answers": [
                   {
                     "concept": "a8ad0038-1350-11df-a1f1-0026b9348838",
@@ -193,7 +111,7 @@
                   },
                   {
                     "concept": "a8a4528a-1350-11df-a1f1-0026b9348838",
-                    "label": "Not breastfeeding well"
+                    "label": "Unable to drink or breastfeed"
                   },
                   {
                     "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
@@ -203,22 +121,14 @@
               }
             }
           ]
-        }
-      ],
-      "hide": {
-        "hideWhenExpression": "isEmpty(postpartumTiming)"
-      }
-    },
-    {
-      "label": "Patient examination",
-      "sections": [
+        },
         {
           "label": "Head and face",
           "isExpanded": "true",
           "questions": [
             {
               "id": "headSymmetry",
-              "label": "Head and face symmetry:",
+              "label": "Symmetry:",
               "type": "obs",
               "questionOptions": {
                 "concept": "5e7a9a4f-0f22-45a3-ac1f-bbe005edde1e",
@@ -252,14 +162,27 @@
                 "rendering": "radio",
                 "answers": [
                   {
-                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
-                    "label": "Normal"
+                    "label": "Normal",
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838"
                   },
                   {
-                    "concept": "a899e890-1350-11df-a1f1-0026b9348838",
-                    "label": "Abnormal"
+                    "label": "Abnormal",
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838"
                   }
                 ]
+              }
+            },
+            {
+              "id": "earsAbnormalFindings",
+              "label": "Describe abnormal ear findings:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "ears !== 'a899e890-1350-11df-a1f1-0026b9348838'"
               }
             },
             {
@@ -271,14 +194,27 @@
                 "rendering": "radio",
                 "answers": [
                   {
-                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
-                    "label": "Normal"
+                    "label": "Normal",
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838"
                   },
                   {
-                    "concept": "a899e890-1350-11df-a1f1-0026b9348838",
-                    "label": "Abnormal"
+                    "label": "Abnormal",
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838"
                   }
                 ]
+              }
+            },
+            {
+              "id": "eyesAbnormalFindings",
+              "label": "Describe abnormal eye findings:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "eyes !== 'a899e890-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
@@ -289,11 +225,11 @@
           "questions": [
             {
               "id": "mouthAndNoseExamination",
-              "label": "Mouth and nose examination findings: [CONCEPT NEEDED]",
+              "label": "Mouth and nose examination findings:",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
-                "rendering": "multiCheckbox",
+                "concept": "1db594cd-a4fc-40d1-8d28-a7750801e032",
+                "rendering": "checkbox",
                 "answers": [
                   {
                     "concept": "1325b1ae-f5ee-4d01-8543-3d08b2378355",
@@ -304,7 +240,7 @@
                     "label": "Cyanosis"
                   },
                   {
-                    "concept": "",
+                    "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
                     "label": "Jaundice of oral mucosa [CONCEPT NEEDED]"
                   },
                   {
@@ -320,7 +256,7 @@
                     "label": "Pallor"
                   },
                   {
-                    "concept": "",
+                    "concept": "54ab93ba-14a6-43bd-942e-c549c13fea87",
                     "label": "Neonatal teeth [CONCEPT NEEDED]"
                   }
                 ]
@@ -333,61 +269,42 @@
           "isExpanded": "true",
           "questions": [
             {
-              "id": "chestSymmetry",
-              "label": "Is the chest symmetrical? [CONCEPT NEEDED]",
+              "id": "chestExaminationFindings",
+              "label": "Chest examination findings:",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
+                "concept": "a899eeb2-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
                 "answers": [
                   {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
+                    "label": "None",
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "disableWhenExpression": "!isEmpty(myValue) && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
                   },
                   {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "chestIndrawing",
-              "label": "Chest indrawing present? [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
+                    "label": "Asymmetry",
+                    "concept": "5d1206ad-c9b0-44fb-acc3-46f06fd589e5",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
                   },
                   {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "difficultyBreathing",
-              "label": "Difficulty breathing on chest examination present? [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
+                    "label": "Chest indrawing",
+                    "concept": "79ecbbf4-b2e0-4bf9-a125-66b4ea9b7216",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
                   },
                   {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
+                    "label": "Difficulty breathing",
+                    "concept": "a8a454d8-1350-11df-a1f1-0026b9348838",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
                   }
                 ]
-              }
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && myValue.length > 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)",
+                  "message": "'None' cannot be selected together with other chest findings."
+                }
+              ]
             }
           ]
         },
@@ -397,7 +314,7 @@
           "questions": [
             {
               "id": "abdominalDistension",
-              "label": "Abdominal distension present?",
+              "label": "Abdominal distension:",
               "type": "obs",
               "questionOptions": {
                 "concept": "25cf67bc-40d4-4b07-bb2c-fdcb76229c21",
@@ -415,27 +332,44 @@
               }
             },
             {
+              "id": "abdominalDistensionFindings",
+              "label": "Describe abdominal distension findings:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "abdominalDistension !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
               "id": "umbilicus",
               "label": "Umbilicus:",
               "type": "obs",
               "questionOptions": {
                 "concept": "c95f075d-34eb-407a-be23-066ed5996cee",
-                "rendering": "select",
+                "rendering": "radio",
                 "answers": [
                   {
-                    "concept": "25136dd1-625e-458a-9574-c5c82bdf5f62",
-                    "label": "Clean"
+                    "label": "Clean",
+                    "concept": "25136dd1-625e-458a-9574-c5c82bdf5f62"
                   },
                   {
-                    "concept": "a8a49830-1350-11df-a1f1-0026b9348838",
-                    "label": "Signs of infection"
+                    "label": "Bleeding",
+                    "concept": "a8a498ee-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Signs of infection",
+                    "concept": "a8a49830-1350-11df-a1f1-0026b9348838"
                   }
                 ]
               }
             },
             {
               "id": "abdomenBackDeformities",
-              "label": "Abdominal or back deformities present?",
+              "label": "Deformities present?",
               "type": "obs",
               "questionOptions": {
                 "concept": "36f35398-5beb-4d62-86bf-07ec2bf000d7",
@@ -514,7 +448,7 @@
           "questions": [
             {
               "id": "abnormalLimbPosition",
-              "label": "Abnormal limb position present?",
+              "label": "Abnormal limb position",
               "type": "obs",
               "questionOptions": {
                 "concept": "5a846d12-c61b-4683-bfaf-c2632de9c9a6",
@@ -532,21 +466,8 @@
               }
             },
             {
-              "id": "limbPositionDetails",
-              "label": "Describe abnormal limb position: [CONCEPT NEEDED]",
-              "type": "obs",
-              "required": "true",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "text"
-              },
-              "hide": {
-                "hideWhenExpression": "!(abnormalLimbPosition === 'a899b35c-1350-11df-a1f1-0026b9348838')"
-              }
-            },
-            {
               "id": "abnormalLimbMovements",
-              "label": "Abnormal limb movements present?",
+              "label": "Abnormal limb movements:",
               "type": "obs",
               "questionOptions": {
                 "concept": "17945299-8c6f-4610-bc8b-04bdff46f93f",
@@ -564,16 +485,15 @@
               }
             },
             {
-              "id": "limbMovementDetails",
-              "label": "Describe abnormal limb movements: [CONCEPT NEEDED]",
+              "id": "limbAbnormalityDetails",
+              "label": "Describe limb abnormalities:",
               "type": "obs",
-              "required": "true",
               "questionOptions": {
-                "concept": "",
+                "concept": "73b4c140-6ef2-4723-bb15-d7eef405dea7",
                 "rendering": "text"
               },
               "hide": {
-                "hideWhenExpression": "!(abnormalLimbMovements === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+                "hideWhenExpression": "abnormalLimbPosition !== 'a899b35c-1350-11df-a1f1-0026b9348838' && abnormalLimbMovements !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
@@ -622,7 +542,7 @@
           "questions": [
             {
               "id": "birthInjuries",
-              "label": "Birth injuries",
+              "label": "Birth injuries:",
               "type": "obs",
               "questionOptions": {
                 "concept": "c4dff9ff-49b0-432f-9c24-188afa9e01ec",
@@ -646,6 +566,18 @@
                   }
                 ]
               }
+            },
+            {
+              "id": "birthInjuryFindings",
+              "label": "Describe birth injury findings:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(birthInjuries)"
+              }
             }
           ],
           "hide": {
@@ -658,568 +590,147 @@
           "questions": [
             {
               "id": "examinationRemarks",
-              "label": "Examination remarks and details of abnormal findings:",
+              "label": "General examination notes",
               "type": "obs",
               "questionOptions": {
                 "concept": "a8a0cc32-1350-11df-a1f1-0026b9348838",
-                "rendering": "textarea"
+                "rendering": "textarea",
+                "rows": 3
               }
             }
           ]
         },
         {
-          "label": "Gross motor milestones (4-6 weeks)",
+          "label": "Developmental milestones",
           "isExpanded": "true",
           "questions": [
             {
-              "id": "liftsHead",
-              "label": "Lifts head: [CONCEPT NEEDED]",
+              "id": "developmentalMilestonesWeeks",
+              "label": "Developmental milestones achieved:",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
+                "concept": "ffd9cd0a-95ee-49ee-a5d6-2bfeb8b73679",
+                "rendering": "multiCheckbox",
                 "answers": [
                   {
                     "concept": "",
-                    "label": "Achieved"
+                    "label": "Lifts head"
+                  },
+                  {
+                    "concept": "5940589b-8d0a-4753-88e4-0b87d22c33a0",
+                    "label": "Controls head"
                   },
                   {
                     "concept": "",
-                    "label": "Delayed"
+                    "label": "Moves hand towards mouth [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Fixates on bright objects [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "9723bab4-7946-4b62-95a4-b57da4313e92",
+                    "label": "Follows objects with eyes"
+                  },
+                  {
+                    "concept": "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
+                    "label": "Turns head or eyes towards sound"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Startles at loud sounds [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "75f5c540-158d-4d3c-9bd4-550a955f2d8e",
+                    "label": "Smiles socially"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Varies cry tone to express needs [CONCEPT NEEDED]"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
               }
             },
             {
-              "id": "headControl",
-              "label": "Controls head: [CONCEPT NEEDED]",
+              "id": "developmentalMilestonesMonths",
+              "label": "Developmental milestones achieved:",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
+                "concept": "ffd9cd0a-95ee-49ee-a5d6-2bfeb8b73679",
+                "rendering": "multiCheckbox",
                 "answers": [
                   {
                     "concept": "",
-                    "label": "Achieved"
+                    "label": "Rolls over [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "8c6c1eaa-469c-499d-9a8a-425772c23ce8",
+                    "label": "Sits with support"
                   },
                   {
                     "concept": "",
-                    "label": "Delayed"
+                    "label": "Bears weight on legs when held standing [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "818a2fbd-07b6-406b-8026-1546f02c94f3",
+                    "label": "Reaches for and grasps objects"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Brings objects to mouth [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Tracks objects smoothly [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Visually recognises familiar faces [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Responds to own name [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
+                    "label": "Turns head towards sound"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Responds to tone of voice [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Shows stranger anxiety [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Responds to happy emotions [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Shows recognition of familiar people [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Babbles with consonant sounds [CONCEPT NEEDED]"
+                  },
+                  {
+                    "concept": "",
+                    "label": "Expresses joy and displeasure [CONCEPT NEEDED]"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
               }
             }
           ],
           "hide": {
-            "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
-          }
-        },
-        {
-          "label": "Fine motor milestones (4-6 weeks)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "handToMouth",
-              "label": "Moves hand towards mouth: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
-          }
-        },
-        {
-          "label": "Vision milestones (4-6 weeks)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "fixates",
-              "label": "Fixates on bright objects: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "followsWithEyes",
-              "label": "Follows objects with eyes: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
-          }
-        },
-        {
-          "label": "Hearing milestones (4-6 weeks)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "orientsToSound",
-              "label": "Turns head or eyes towards sound: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "startles",
-              "label": "Startles at loud sounds: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
-          }
-        },
-        {
-          "label": "Social and emotional milestones (4-6 weeks)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "socialSmile",
-              "label": "Smiles socially: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "criesVary",
-              "label": "Varies cry tone to express needs: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
-          }
-        },
-        {
-          "label": "Gross motor milestones (4-6 months)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "rollsOver",
-              "label": "Rolls over: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "sitsSupported",
-              "label": "Sits with support: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "bearsWeight",
-              "label": "Bears weight on legs when held standing: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
-          }
-        },
-        {
-          "label": "Fine motor milestones (4-6 months)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "graspsObjects",
-              "label": "Reaches for and grasps objects: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "objectsToMouth",
-              "label": "Brings objects to mouth: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
-          }
-        },
-        {
-          "label": "Vision milestones (4-6 months)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "tracksSmoothly",
-              "label": "Tracks objects smoothly: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "recognizesFaces",
-              "label": "Visually recognises familiar faces: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
-          }
-        },
-        {
-          "label": "Hearing milestones (4-6 months)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "respondsToName",
-              "label": "Responds to own name: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "turnsToSound",
-              "label": "Turns head towards sound: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "toneOfVoice",
-              "label": "Responds to tone of voice: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
-          }
-        },
-        {
-          "label": "Social and emotional milestones (4-6 months)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "strangerAnxiety",
-              "label": "Shows stranger anxiety: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "respondsToEmotion",
-              "label": "Responds to happy emotions: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "knowsFaces",
-              "label": "Shows recognition of familiar people: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
-          }
-        },
-        {
-          "label": "Communication milestones (4-6 months)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "babbles",
-              "label": "Babbles with consonant sounds: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "expressesEmotion",
-              "label": "Expresses joy and displeasure: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "",
-                    "label": "Achieved"
-                  },
-                  {
-                    "concept": "",
-                    "label": "Delayed"
-                  }
-                ]
-              }
-            }
-          ],
-          "hide": {
-            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
+            "hideWhenExpression": "(!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')) && (!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146'))"
           }
         }
       ],
@@ -1235,12 +746,12 @@
           "isExpanded": "true",
           "questions": [
             {
-              "id": "immunizationsAdministered",
+              "id": "immunizationsAdministeredDays",
               "label": "Immunizations administered",
               "type": "obs",
               "questionOptions": {
                 "concept": "a89b20ca-1350-11df-a1f1-0026b9348838",
-                "rendering": "multiCheckbox",
+                "rendering": "checkbox",
                 "answers": [
                   {
                     "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
@@ -1255,18 +766,125 @@
                     "label": "Other vaccines"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'a4a4f118-b4f6-48cf-ad91-271d375b6230'"
               }
             },
             {
-              "id": "otherVaccinesAdministered",
-              "label": "Specify other vaccines administered [CONCEPT NEEDED]",
+              "id": "otherVaccinesAdministeredDays",
+              "label": "Specify other vaccines administered",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
                 "rendering": "text"
               },
               "hide": {
-                "hideWhenExpression": "isEmpty(immunizationsAdministered) || !arrayContains(immunizationsAdministered, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+                "hideWhenExpression": "postpartumTiming !== 'a4a4f118-b4f6-48cf-ad91-271d375b6230' || isEmpty(immunizationsAdministeredDays) || !arrayContains(immunizationsAdministeredDays, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "immunizationsAdministeredWeeks",
+              "label": "Immunizations administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a89b20ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
+                    "label": "BCG at birth"
+                  },
+                  {
+                    "concept": "a897de60-1350-11df-a1f1-0026b9348838",
+                    "label": "OPV (birth and 6 weeks)"
+                  },
+                  {
+                    "concept": "f60456b4-2797-4f98-8fb5-41830f205427",
+                    "label": "PCV at 6 weeks"
+                  },
+                  {
+                    "concept": "96ecae74-0704-475e-ade3-17cd6b080926",
+                    "label": "DPT-HepB-Hib at 6 weeks"
+                  },
+                  {
+                    "concept": "22b92c90-026c-469c-9e63-786ecc1cd2fc",
+                    "label": "Rotavirus at 6 weeks"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other vaccines"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'fbb01e3b-7e6b-4569-ad36-c0602e818228'"
+              }
+            },
+            {
+              "id": "otherVaccinesAdministeredWeeks",
+              "label": "Specify other vaccines administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'fbb01e3b-7e6b-4569-ad36-c0602e818228' || isEmpty(immunizationsAdministeredWeeks) || !arrayContains(immunizationsAdministeredWeeks, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "immunizationsAdministeredMonths",
+              "label": "Immunizations administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a89b20ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
+                    "label": "BCG at birth"
+                  },
+                  {
+                    "concept": "a897de60-1350-11df-a1f1-0026b9348838",
+                    "label": "OPV (birth, 6, 10 and 14 weeks)"
+                  },
+                  {
+                    "concept": "f60456b4-2797-4f98-8fb5-41830f205427",
+                    "label": "PCV (6, 10 and 14 weeks)"
+                  },
+                  {
+                    "concept": "96ecae74-0704-475e-ade3-17cd6b080926",
+                    "label": "DPT-HepB-Hib (6, 10 and 14 weeks)"
+                  },
+                  {
+                    "concept": "22b92c90-026c-469c-9e63-786ecc1cd2fc",
+                    "label": "Rotavirus (6 and 10 weeks)"
+                  },
+                  {
+                    "concept": "79c722a0-17cf-4aca-bdec-fee0810bc5ba",
+                    "label": "IPV at 14 weeks"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other vaccines"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== '2f8f4fda-4d58-427a-939a-0180f1346146'"
+              }
+            },
+            {
+              "id": "otherVaccinesAdministeredMonths",
+              "label": "Specify other vaccines administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== '2f8f4fda-4d58-427a-939a-0180f1346146' || isEmpty(immunizationsAdministeredMonths) || !arrayContains(immunizationsAdministeredMonths, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
               }
             }
           ]
@@ -1305,7 +923,7 @@
           "questions": [
             {
               "id": "infantHivExposed",
-              "label": "Is the infant HIV exposed?",
+              "label": "Is the infant exposed to HIV?",
               "type": "obs",
               "questionOptions": {
                 "concept": "a8a76cae-1350-11df-a1f1-0026b9348838",
@@ -1324,7 +942,7 @@
             },
             {
               "id": "infantHivExposureRisk",
-              "label": "Infant HIV exposure risk category:",
+              "label": "If yes, indicate the risk categorization:",
               "type": "obs",
               "questionOptions": {
                 "concept": "03019f05-7e81-4bbe-a24c-bf6e8188e566",
@@ -1358,7 +976,7 @@
             },
             {
               "id": "infantHivBirthTestingDone",
-              "label": "HIV DNA PCR test performed?",
+              "label": "Infant birth HIV DNA PCR test performed?",
               "type": "obs",
               "questionOptions": {
                 "concept": "481827a4-6ba5-4e60-a6c3-d238baa0d6b6",
@@ -1380,7 +998,7 @@
             },
             {
               "id": "infantHivBirthTestingReason",
-              "label": "Reason HIV DNA PCR was not performed:",
+              "label": "If no, give reason(s):",
               "type": "obs",
               "required": "true",
               "questionOptions": {
@@ -1436,7 +1054,7 @@
               "label": "Is the infant exposed to hepatitis B?",
               "type": "obs",
               "questionOptions": {
-                "concept": "18939d10-74f7-4881-9d5c-974d200527f1",
+                "concept": "018401ea-2e97-4437-8232-162af88d3683",
                 "rendering": "radio",
                 "answers": [
                   {
@@ -1455,7 +1073,7 @@
               "label": "Hepatitis B vaccine birth dose administered?",
               "type": "obs",
               "questionOptions": {
-                "concept": "4bfa03d0-4d36-4f29-9fba-45f5fddf9c95",
+                "concept": "26b17c09-47bc-44c4-9a60-6614c63f2b30",
                 "rendering": "radio",
                 "answers": [
                   {
@@ -1477,7 +1095,7 @@
               "label": "Hepatitis B immunoglobulin administered within 24 hours of birth?",
               "type": "obs",
               "questionOptions": {
-                "concept": "099fc1a5-8e91-4a69-86bc-9365ac0f356a",
+                "concept": "bcccd07c-44f4-48b1-a853-7adca1710a3f",
                 "rendering": "radio",
                 "answers": [
                   {
@@ -1492,6 +1110,18 @@
               },
               "hide": {
                 "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHepatitisBExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "hepatitisBProphylaxisReason",
+              "label": "If no, give reasons:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "e0173d12-5215-4a35-bba5-14107d039008",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "infantHepatitisBExposed !== 'a899b35c-1350-11df-a1f1-0026b9348838' || (hepatitisBBirthDoseAdministered !== 'a899b42e-1350-11df-a1f1-0026b9348838' && hepatitisBImmunoglobulinAdministered !== 'a899b42e-1350-11df-a1f1-0026b9348838')"
               }
             },
             {
@@ -1517,10 +1147,10 @@
           "questions": [
             {
               "id": "infantSyphilisExposed",
-              "label": "Is the infant exposed to syphilis? [CONCEPT NEEDED]",
+              "label": "Is the infant exposed to syphilis?",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
+                "concept": "7cd55988-e414-4978-a6f8-6b78abbacb39",
                 "rendering": "radio",
                 "answers": [
                   {
@@ -1536,10 +1166,10 @@
             },
             {
               "id": "syphilisTreatment",
-              "label": "Congenital syphilis assessment and treatment documented: [CONCEPT NEEDED]",
+              "label": "If yes, give the congenital syphilis scenario and treatment",
               "type": "obs",
               "questionOptions": {
-                "concept": "",
+                "concept": "aa26ba9d-efba-4ad9-9f45-ab8390a6d175",
                 "rendering": "textarea"
               },
               "hide": {
@@ -1617,6 +1247,28 @@
               }
             },
             {
+              "id": "infantBreastMilkSubstituteType",
+              "label": "Specify the type of breast milk substitute",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "301c1918-c6d8-4ec9-8d7c-8d3c61cb638a",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "infantBreastMilkSubstitute !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "conditionalRequired",
+                  "message": "Enter the type of breast milk substitute.",
+                  "referenceQuestionId": "infantBreastMilkSubstitute",
+                  "referenceQuestionAnswers": [
+                    "a899b35c-1350-11df-a1f1-0026b9348838"
+                  ]
+                }
+              ]
+            },
+            {
               "id": "breastMilkSubstituteReason",
               "label": "Reason the infant is not receiving a breast milk substitute: [CONCEPT NEEDED]",
               "type": "obs",
@@ -1678,7 +1330,7 @@
           "questions": [
             {
               "id": "postnatalClinicalNotes",
-              "label": "Clinical notes:",
+              "label": "Clinical notes",
               "type": "obs",
               "questionOptions": {
                 "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
