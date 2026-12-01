@@ -1,7 +1,7 @@
 {
-  "name": "POC Postnatal Mother review (0-48 Hours) Form v1.1",
+  "name": "POC Postnatal Mother review (0-48 Hours) Form v1.2",
   "description": "Postnatal mother review 0-48 hours after birth",
-  "version": "1.0",
+  "version": "1.2",
   "processor": "EncounterFormProcessor",
   "published": false,
   "retired": false,
