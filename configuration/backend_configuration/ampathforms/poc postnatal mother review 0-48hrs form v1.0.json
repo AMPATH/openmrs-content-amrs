@@ -1,5 +1,5 @@
 {
-  "name": "POC Postnatal Mother review (0-48 Hours) Form v1.0",
+  "name": "POC Postnatal Mother review (0-48 Hours) Form v1.1",
   "description": "Postnatal mother review 0-48 hours after birth",
   "version": "1.0",
   "processor": "EncounterFormProcessor",
@@ -51,33 +51,6 @@
               "disable": "true",
               "resetValueOnDisable": false,
               "readOnly": true
-            }
-          ]
-        },
-        {
-          "label": "Patient Details",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Postpartum visit timing mother:",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "80733d16-c7e7-462d-b4f9-f2391c5c35ea",
-                "answers": [
-                  {
-                    "concept": "a77c0d06-d1a2-4c56-bf9a-eaf5aa388129",
-                    "label": "0-48 hours"
-                  }
-                ],
-                "calculate": {
-                  "calculateExpression": "'a77c0d06-d1a2-4c56-bf9a-eaf5aa388129'"
-                }
-              },
-              "id": "motherVisitTime",
-              "required": true,
-              "readonly": true,
-              "default": "a77c0d06-d1a2-4c56-bf9a-eaf5aa388129"
             }
           ]
         }
