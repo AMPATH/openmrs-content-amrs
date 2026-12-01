@@ -2,7 +2,7 @@
   "name": "POC Newborn and Infant Review Form v1.0",
   "description": "Postnatal newborn and infant reviews at 3-14 days, 4-6 weeks, and 4-6 months.",
   "version": "1.0",
-  "uuid": "9c2dc0f2-1885-4907-9a6e-31f25ec6f38b",
+  "uuid": "396c2884-e2c7-3625-9630-d2e476342e13",
   "published": true,
   "retired": false,
   "encounter": "CHILDWELFAREVISIT",
@@ -241,7 +241,7 @@
                   },
                   {
                     "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
-                    "label": "Jaundice of oral mucosa [CONCEPT NEEDED]"
+                    "label": "Jaundice of oral mucosa"
                   },
                   {
                     "concept": "568a495d-4c0e-40f9-9260-3fdb0e4c0379",
@@ -257,7 +257,7 @@
                   },
                   {
                     "concept": "54ab93ba-14a6-43bd-942e-c549c13fea87",
-                    "label": "Neonatal teeth [CONCEPT NEEDED]"
+                    "label": "Neonatal teeth"
                   }
                 ]
               }
@@ -613,7 +613,7 @@
                 "rendering": "multiCheckbox",
                 "answers": [
                   {
-                    "concept": "",
+                    "concept": "00b04679-1365-455a-b080-0d9e8c50edb1",
                     "label": "Lifts head"
                   },
                   {
@@ -621,12 +621,12 @@
                     "label": "Controls head"
                   },
                   {
-                    "concept": "",
-                    "label": "Moves hand towards mouth [CONCEPT NEEDED]"
+                    "concept": "3a924d30-4221-4a20-9b62-90079749e633",
+                    "label": "Moves hand towards mouth"
                   },
                   {
-                    "concept": "",
-                    "label": "Fixates on bright objects [CONCEPT NEEDED]"
+                    "concept": "7563357b-4792-41e4-a361-79e38011c6c5",
+                    "label": "Fixates on bright objects"
                   },
                   {
                     "concept": "9723bab4-7946-4b62-95a4-b57da4313e92",
@@ -637,16 +637,16 @@
                     "label": "Turns head or eyes towards sound"
                   },
                   {
-                    "concept": "",
-                    "label": "Startles at loud sounds [CONCEPT NEEDED]"
+                    "concept": "8302d983-adb1-4d98-942d-766c7af7ca3f",
+                    "label": "Startles at loud sounds"
                   },
                   {
                     "concept": "75f5c540-158d-4d3c-9bd4-550a955f2d8e",
                     "label": "Smiles socially"
                   },
                   {
-                    "concept": "",
-                    "label": "Varies cry tone to express needs [CONCEPT NEEDED]"
+                    "concept": "d100b4b0-1745-48ca-ba3a-dae9f30a488b",
+                    "label": "Varies cry tone to express needs"
                   }
                 ]
               },
@@ -663,64 +663,64 @@
                 "rendering": "multiCheckbox",
                 "answers": [
                   {
-                    "concept": "",
-                    "label": "Rolls over [CONCEPT NEEDED]"
+                    "concept": "7d7191a0-f5ca-4763-872b-37adc07ea1b4",
+                    "label": "Rolls over"
                   },
                   {
                     "concept": "8c6c1eaa-469c-499d-9a8a-425772c23ce8",
                     "label": "Sits with support"
                   },
                   {
-                    "concept": "",
-                    "label": "Bears weight on legs when held standing [CONCEPT NEEDED]"
+                    "concept": "cc27e978-3765-49bc-a282-649e19beeedb",
+                    "label": "Bears weight on legs when held standing"
                   },
                   {
                     "concept": "818a2fbd-07b6-406b-8026-1546f02c94f3",
                     "label": "Reaches for and grasps objects"
                   },
                   {
-                    "concept": "",
-                    "label": "Brings objects to mouth [CONCEPT NEEDED]"
+                    "concept": "7c146bdb-701f-40bd-8a29-d877a4946f6d",
+                    "label": "Brings objects to mouth"
                   },
                   {
-                    "concept": "",
-                    "label": "Tracks objects smoothly [CONCEPT NEEDED]"
+                    "concept": "7d6767b3-0322-44f0-98de-41a53048607c",
+                    "label": "Tracks objects smoothly"
                   },
                   {
-                    "concept": "",
-                    "label": "Visually recognises familiar faces [CONCEPT NEEDED]"
+                    "concept": "087d0cf1-4ad6-4244-8a1f-8ed985140f45",
+                    "label": "Visually recognises familiar faces"
                   },
                   {
-                    "concept": "",
-                    "label": "Responds to own name [CONCEPT NEEDED]"
+                    "concept": "f0ec5aea-6841-46eb-9259-2fd36b9e08d4",
+                    "label": "Responds to own name"
                   },
                   {
                     "concept": "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
                     "label": "Turns head towards sound"
                   },
                   {
-                    "concept": "",
-                    "label": "Responds to tone of voice [CONCEPT NEEDED]"
+                    "concept": "784518c1-2040-4cc7-bd61-089a3ad90ba3",
+                    "label": "Responds to tone of voice"
                   },
                   {
-                    "concept": "",
-                    "label": "Shows stranger anxiety [CONCEPT NEEDED]"
+                    "concept": "11d32792-458e-4482-acc9-ce54fc72c0a2",
+                    "label": "Shows stranger anxiety"
                   },
                   {
-                    "concept": "",
-                    "label": "Responds to happy emotions [CONCEPT NEEDED]"
+                    "concept": "88638991-b958-45cd-8f28-7e94ba5384fa",
+                    "label": "Responds to happy emotions"
                   },
                   {
-                    "concept": "",
-                    "label": "Shows recognition of familiar people [CONCEPT NEEDED]"
+                    "concept": "7ef6f674-5411-44a1-b48e-6f6aa729cbd6",
+                    "label": "Shows recognition of familiar people"
                   },
                   {
-                    "concept": "",
-                    "label": "Babbles with consonant sounds [CONCEPT NEEDED]"
+                    "concept": "32bed787-351f-4bf6-a0c8-0dcfe125ad3a",
+                    "label": "Babbles with consonant sounds"
                   },
                   {
-                    "concept": "",
-                    "label": "Expresses joy and displeasure [CONCEPT NEEDED]"
+                    "concept": "84ce2589-6374-4764-a6b8-02f9d4c63667",
+                    "label": "Expresses joy and displeasure"
                   }
                 ]
               },
@@ -962,18 +962,7 @@
                 "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
               }
             },
-            {
-              "id": "hivProphylaxisDetails",
-              "label": "Infant HIV prophylaxis documented: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "textarea"
-              },
-              "hide": {
-                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
-              }
-            },
+            
             {
               "id": "infantHivBirthTestingDone",
               "label": "Infant birth HIV DNA PCR test performed?",
@@ -1270,11 +1259,11 @@
             },
             {
               "id": "breastMilkSubstituteReason",
-              "label": "Reason the infant is not receiving a breast milk substitute: [CONCEPT NEEDED]",
+              "label": "Reason the infant is not receiving a breast milk substitute:",
               "type": "obs",
               "required": "true",
               "questionOptions": {
-                "concept": "",
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
                 "rendering": "textarea"
               },
               "hide": {
@@ -1286,44 +1275,7 @@
             "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228' || postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
           }
         },
-        {
-          "label": "Birth registration",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "id": "birthRegistered",
-              "label": "Has the birth been registered? [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "radio",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "birthRegistrationReason",
-              "label": "Reason birth registration has not been done: [CONCEPT NEEDED]",
-              "type": "obs",
-              "required": "true",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "textarea"
-              },
-              "hide": {
-                "hideWhenExpression": "!(birthRegistered === 'a899b42e-1350-11df-a1f1-0026b9348838')"
-              }
-            }
-          ]
-        },
+        
         {
           "label": "Clinical notes and next visit",
           "isExpanded": "true",
@@ -1352,20 +1304,8 @@
                   "message": "Next visit date must be on or after the review date."
                 }
               ]
-            },
-            {
-              "id": "nextVisitTime",
-              "label": "Next visit time: [CONCEPT NEEDED]",
-              "type": "obs",
-              "datePickerFormat": "timer",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "time"
-              },
-              "hide": {
-                "hideWhenExpression": "!(!isEmpty(nextVisitDate))"
-              }
             }
+            
           ]
         }
       ],
