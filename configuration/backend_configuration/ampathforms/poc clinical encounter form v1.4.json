@@ -73,6 +73,7 @@
           "questions": [
             {
               "label": "Is this visit a referral?",
+              "required": "true",
               "type": "obs",
               "id": "visitReferral",
               "questionOptions": {

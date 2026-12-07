@@ -517,7 +517,12 @@
                   {
                     "label": "Second dose",
                     "concept": 2
+                  },
+                  {
+                    "label": "Third dose",
+                    "concept": 3
                   }
+
                 ]
               },
               "validators": [
