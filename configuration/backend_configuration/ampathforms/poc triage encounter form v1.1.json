@@ -964,7 +964,7 @@
             },
             {
               "label": "Waist circumference(cm):",
-              "required": "true",
+            
               "type": "obs",
               "id": "waistCircumference",
               "questionOptions": {
