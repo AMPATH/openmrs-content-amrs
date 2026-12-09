@@ -60,7 +60,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Date and Time of surgery",
+              "label": "Date and Time of surgery:",
               "type": "obs",
               "id": "surGeryDateTime",
               "datePickerFormat": "both",
