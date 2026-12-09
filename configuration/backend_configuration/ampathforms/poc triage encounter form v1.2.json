@@ -893,7 +893,7 @@
               }
             },
             {
-              "label": "Height(cm):",
+              "label": "Length/Height(cm):",
               "type": "obs",
               "id": "height",
               "questionOptions": {
@@ -966,7 +966,6 @@
             },
             {
               "label": "Waist circumference(cm):",
-             
               "type": "obs",
               "id": "waistCircumference",
               "questionOptions": {
@@ -1042,7 +1041,7 @@
               }
             },
             {
-              "label": "Weight for height Z-score:",
+              "label": "Weight for height/length Z-score:",
               "id": "WeightheightScore",
               "questionOptions": {
                 "rendering": "number",
@@ -1060,7 +1059,7 @@
               }
             },
             {
-              "label": "Weight for height Z score diagnosis:",
+              "label": "Weight for height/length Z score diagnosis:",
               "type": "obs",
               "questionOptions": {
                 "rendering": "select",

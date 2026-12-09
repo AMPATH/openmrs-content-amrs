@@ -156,17 +156,15 @@
               "label": "Time of delivery:",
               "id": "timeDelivery",
               "required": "true",
+              "datePickerFormat": "timer",
               "questionOptions": {
                 "concept": "4bf0bdd2-4351-4f6f-bba2-581a087a955f",
-                "rendering": "datetime"
+                "rendering": "date"
               },
               "type": "obs",
               "validators": [
-                {
-                  "type": "time"
-                }
-              ],
-              "datePickerFormat": "timer"
+                
+              ]
             },
             {
               "label": "Gestation at birth (Weeks):",
