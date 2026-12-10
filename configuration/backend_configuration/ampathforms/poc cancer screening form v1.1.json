@@ -744,6 +744,10 @@
                 "rendering": "select",
                 "concept": "d18e7749-8815-4952-80f6-746d4de4aba1",
                 "answers": [
+                   {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
                   {
                     "concept": "a18fc51e-4e91-4239-b6c0-3f5ba8c8fafd",
                     "label": "FOBT"

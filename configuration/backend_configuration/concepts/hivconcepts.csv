@@ -1,2 +1,3 @@
 Uuid,Void/Retire,Same as mappings,Fully specified name:en,Fully specified name:fr,Fully specified name:es,Short name:en,Short name:fr,Short name:es,Description:en,Description:fr,Description:es,Data class,Data type,Answers,Units
 35a77c7e-7014-44b2-932d-d68615359238,,,HIV TEST SET,,,,,,A convenient set to collect HIV test results and type of test kits.,,,labSet,N/A,,
+dbec8ccc-a8f2-4fd7-b5d9-22ac35bee28a,,,"HIV RAPID TEST 1, QUALITATIVE",,,HIV RAPID 1 QUAL,,,Qualitative interpretation of rapid HIV screening test 1.,,,Test,Coded,a896f3a6-1350-11df-a1f1-0026b9348838;a896d2cc-1350-11df-a1f1-0026b9348838;a89a7ae4-1350-11df-a1f1-0026b9348838,
