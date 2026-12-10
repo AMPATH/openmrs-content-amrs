@@ -53,12 +53,12 @@
           ]
         },
         {
-          "label": "Baby details",
+          "label": "Child details",
           "isExpanded": "true",
           "questions": [
             {
               "id": "babyName",
-              "label": "Baby’s name:",
+              "label": "Child’s name:",
               "type": "obs",
               "questionOptions": {
                 "concept": "f6f82550-1d45-4174-91d2-a42ac9f5fbea",
