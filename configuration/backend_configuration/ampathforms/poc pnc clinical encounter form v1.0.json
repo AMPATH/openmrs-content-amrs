@@ -3558,43 +3558,29 @@
                     "rendering": "select"
                   },
                   "type": "obs",
-                  "validators": [],
-                  "hide": {
-                    "hideWhenExpression": "(!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896d2cc-1350-11df-a1f1-0026b9348838' || ((!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896f3a6-1350-11df-a1f1-0026b9348838' && hivVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838')"
-                  }
+                  "validators": []
                 }
               ],
-              "id": "__FDnuM6zJn",
-              "hide": {
-                "hideWhenExpression": "(!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896d2cc-1350-11df-a1f1-0026b9348838' || ((!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896f3a6-1350-11df-a1f1-0026b9348838' && hivVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838')"
-              }
+              "id": "__FDnuM6zJn"
             },
             {
               "label": "Reason for hospitalization:",
               "id": "hospReason",
               "questionOptions": {
-                "concept": "a8a07a48-1350-11df-a1f1-0026b9348838",
+                "concept": "97fbc848-8260-4b84-bf0e-190a74e31ff3",
                 "rendering": "textarea",
                 "rows": 3
               },
               "type": "obs",
               "validators": [
                 {
-                  "type": "conditionalAnswered",
-                  "message": "Providing diagnosis but didn't answer that patient was hospitalized in question",
-                  "referenceQuestionId": "wasHospitalized",
-                  "referenceQuestionAnswers": [
-                    "a899b35c-1350-11df-a1f1-0026b9348838"
-                  ]
-                },
-                {
                   "type": "js_expression",
-                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(wasHospitalized) && wasHospitalized === 'a899b35c-1350-11df-a1f1-0026b9348838'",
-                  "message": "Patient previously marked as hospitalized. Please provide hospitalization reason."
+                  "failsWhenExpression": "isEmpty(myValue) && wasHospitalized === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please provide the reason for hospitalization."
                 }
               ],
               "hide": {
-                "hideWhenExpression": "(!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896d2cc-1350-11df-a1f1-0026b9348838' || ((!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896f3a6-1350-11df-a1f1-0026b9348838' && hivVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838') || wasHospitalized !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                "hideWhenExpression": "wasHospitalized !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
@@ -4029,7 +4015,11 @@
                 }
               ],
               "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8aae050-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8aae050-1350-11df-a1f1-0026b9348838')",
-              "id": "dateDelivery"
+              "id": "dateDelivery",
+              "alert": {
+                "alertWhenExpression": "!isEmpty(myValue) && (new moment(myValue)).isBefore((new moment()).subtract(1, 'years'), 'day')",
+                "message": "Please note: The date of delivery entered is more than one year ago. Kindly confirm that it is correct."
+              }
             },
             {
               "label": "Place of delivery:",
@@ -4136,11 +4126,11 @@
           ]
         },
         {
-          "label": "Baby Examination (Postnatal Care - Baby)",
+          "label": "Child examination (Postnatal Care - Baby)",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Postpartum visit timing baby:",
+              "label": "Postpartum visit timing child:",
               "type": "obs",
               "questionOptions": {
                 "rendering": "select",
@@ -4167,7 +4157,7 @@
               "id": "babyVisitTime"
             },
             {
-              "label": "General condition of baby:",
+              "label": "General condition of child:",
               "id": "babyGeneralCondition",
               "type": "obs",
               "questionOptions": {
@@ -4293,12 +4283,12 @@
               }
             },
             {
-              "label": "Baby Irritable:",
+              "label": "Child irritable:",
               "id": "babyIrritable",
               "type": "obs",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "5501befa-66cd-4e99-b8c4-7ce7a6ddb24e",
+                "concept": "0ba59c06-e87a-48e7-b4fd-895cf0c22bd2",
                 "answers": [
                   {
                     "label": "Yes",
@@ -4712,7 +4702,17 @@
                 ]
               },
               "validators": []
-            },
+            }
+          ]
+        },
+        {
+          "label": "Abdominal examination",
+          "type": "section",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899f04c-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Uterine involution:",
               "type": "obs",
@@ -4863,7 +4863,17 @@
               "hide": {
                 "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899f04c-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Perineum examination",
+          "type": "section",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'b4e02ea8-9c08-407b-b65a-d0aa002a7f0b')"
+          },
+          "questions": [
             {
               "label": "Tears/episiotomy healing:",
               "type": "obs",
@@ -4873,7 +4883,7 @@
               },
               "required": "false",
               "questionOptions": {
-                "rendering": "radio",
+                "rendering": "select",
                 "concept": "a8a4a4e2-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -4922,7 +4932,7 @@
                   },
                   {
                     "label": "Due for repair",
-                    "concept": "<<NEW: PERINEUM DUE FOR REPAIR>>"
+                    "concept": "b42eb5c2-183b-470a-bde0-be24d2ad9581"
                   }
                 ]
               },
@@ -4937,6 +4947,7 @@
             {
               "label": "Menses resumed:",
               "type": "obs",
+              "required": "true",
               "id": "pncMenses",
               "questionOptions": {
                 "rendering": "select",
@@ -4970,7 +4981,17 @@
               "hide": {
                 "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'b4e02ea8-9c08-407b-b65a-d0aa002a7f0b')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Central nervous system",
+          "type": "section",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899c4be-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Central nervous system:",
               "type": "obs",
@@ -4991,13 +5012,34 @@
                   {
                     "concept": "b250872d-6178-4f59-b220-6b8fc925bc73",
                     "label": "Blurred vision"
+                  },
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
                   }
                 ]
               },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContains(myValue, 'a899e7b4-1350-11df-a1f1-0026b9348838') && myValue.length > 1",
+                  "message": "'Normal' cannot be selected together with other findings. Please unselect 'Normal' or the other findings."
+                }
+              ],
               "hide": {
                 "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899c4be-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Cardiovascular",
+          "type": "section",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, '9abffb9c-7c56-4e0f-8c69-dc7824ad970d')"
+          },
+          "questions": [
             {
               "label": "Cardiovascular:",
               "type": "obs",
@@ -5055,22 +5097,92 @@
               "hide": {
                 "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, '9abffb9c-7c56-4e0f-8c69-dc7824ad970d')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Musculoskeletal system",
+          "type": "section",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
-              "label": "Musculoskeletal system?",
+              "label": "Musculoskeletal examination findings:",
               "id": "musculoskeletalSystem",
               "required": "true",
               "questionOptions": {
-                "rendering": "textarea",
-                "rows": 3,
-                "concept": "a80f32d7-43a8-41ce-aea8-0581b67af82b"
+                "rendering": "multiCheckbox",
+                "concept": "a899f2ae-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838",
+                    "label": "Abnormal"
+                  },
+                  {
+                    "concept": "a8a774b0-1350-11df-a1f1-0026b9348838",
+                    "label": "Joint swelling"
+                  },
+                  {
+                    "concept": "a8a775a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Muscle tenderness"
+                  },
+                  {
+                    "concept": "51c1c37c-5838-4bf3-b0ea-81e44f447f17",
+                    "label": "Spinal swelling"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
               },
               "type": "obs",
-              "validators": [],
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContains(myValue, 'a899e7b4-1350-11df-a1f1-0026b9348838') && myValue.length > 1",
+                  "message": "Normal cannot be selected together with other findings."
+                }
+              ],
               "hide": {
                 "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
               }
             },
+            {
+              "label": "Other musculoskeletal finding (specify):",
+              "id": "musculoskeletalOther",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "textarea",
+                "rows": 3,
+                "concept": "73b4c140-6ef2-4723-bb15-d7eef405dea7"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a899c3d8-1350-11df-a1f1-0026b9348838') || isEmpty(musculoskeletalSystem) || !arrayContains(musculoskeletalSystem, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Respiratory examination",
+          "type": "section",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamined) || !arrayContains(systemExamined, 'a8b0f31e-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Respiratory examination - findings:",
               "id": "respiratoryExamFindings",
@@ -5101,7 +5213,7 @@
               "id": "pncPreEclampsiaSigns",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: PRE-ECLAMPSIA/ECLAMPSIA SIGNS>>",
+                "concept": "a8a45730-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
                     "concept": "b9655bbd-a94f-41a6-a5c6-4ea9ed83e840",
@@ -5282,10 +5394,10 @@
             {
               "label": "Risk factor analysis:",
               "type": "obs",
-              "id": "pncThromboRisk",
+              "id": "pncRiskFactorAnalysis",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: POSTPARTUM THROMBOEMBOLISM RISK CATEGORY>>",
+                "concept": "03019f05-7e81-4bbe-a24c-bf6e8188e566",
                 "answers": [
                   {
                     "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
@@ -5311,20 +5423,20 @@
               "id": "pncThromboLowRiskPlan",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: THROMBOPROPHYLAXIS PLAN>>",
+                "concept": "8817951a-93c9-4b46-a208-253103716dfc",
                 "answers": [
                   {
-                    "concept": "<<NEW: EARLY AMBULATION>>",
+                    "concept": "31b95466-7a6d-4a38-a7e7-678d91dbfa9c",
                     "label": "Early ambulation"
                   },
                   {
-                    "concept": "<<NEW: ADEQUATE HYDRATION>>",
+                    "concept": "114f9886-ddaa-460e-b2c8-64404cba2d02",
                     "label": "Adequate hydration"
                   }
                 ]
               },
               "hide": {
-                "hideWhenExpression": "!arrayContains(['a4a4f118-b4f6-48cf-ad91-271d375b6230', 'fbb01e3b-7e6b-4569-ad36-c0602e818228', '2f8f4fda-4d58-427a-939a-0180f1346146'], motherVisitTime) || pncThromboRisk !== 'd9a3eac7-7f3f-4a00-b7ed-76400bae1cdb'"
+                "hideWhenExpression": "!arrayContains(['a4a4f118-b4f6-48cf-ad91-271d375b6230', 'fbb01e3b-7e6b-4569-ad36-c0602e818228', '2f8f4fda-4d58-427a-939a-0180f1346146'], motherVisitTime) || pncRiskFactorAnalysis !== 'd9a3eac7-7f3f-4a00-b7ed-76400bae1cdb'"
               }
             },
             {
@@ -5333,20 +5445,20 @@
               "id": "pncThromboModRiskPlan",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: THROMBOPROPHYLAXIS PLAN>>",
+                "concept": "8817951a-93c9-4b46-a208-253103716dfc",
                 "answers": [
                   {
-                    "concept": "<<NEW: COMPRESSION STOCKINGS>>",
+                    "concept": "b0d46a75-9598-4fbe-9f47-66fe9c8f45f7",
                     "label": "Compression stocking"
                   },
                   {
-                    "concept": "<<NEW: MONITOR FOR ACUTE SYMPTOMS>>",
+                    "concept": "2e49299d-b12e-4356-b389-f1202ca578e4",
                     "label": "Monitor for acute symptoms"
                   }
                 ]
               },
               "hide": {
-                "hideWhenExpression": "!arrayContains(['a4a4f118-b4f6-48cf-ad91-271d375b6230', 'fbb01e3b-7e6b-4569-ad36-c0602e818228', '2f8f4fda-4d58-427a-939a-0180f1346146'], motherVisitTime) || pncThromboRisk !== 'a89efdee-1350-11df-a1f1-0026b9348838'"
+                "hideWhenExpression": "!arrayContains(['a4a4f118-b4f6-48cf-ad91-271d375b6230', 'fbb01e3b-7e6b-4569-ad36-c0602e818228', '2f8f4fda-4d58-427a-939a-0180f1346146'], motherVisitTime) || pncRiskFactorAnalysis !== 'a89efdee-1350-11df-a1f1-0026b9348838'"
               }
             },
             {
@@ -5355,7 +5467,7 @@
               "id": "pncThromboHighRiskPlan",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: THROMBOPROPHYLAXIS PLAN>>",
+                "concept": "8817951a-93c9-4b46-a208-253103716dfc",
                 "answers": [
                   {
                     "concept": "7780d18a-7760-4b7c-b61d-e34ba573d3dc",
@@ -5376,7 +5488,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "!arrayContains(['a4a4f118-b4f6-48cf-ad91-271d375b6230', 'fbb01e3b-7e6b-4569-ad36-c0602e818228', '2f8f4fda-4d58-427a-939a-0180f1346146'], motherVisitTime) || pncThromboRisk !== '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
+                "hideWhenExpression": "!arrayContains(['a4a4f118-b4f6-48cf-ad91-271d375b6230', 'fbb01e3b-7e6b-4569-ad36-c0602e818228', '2f8f4fda-4d58-427a-939a-0180f1346146'], motherVisitTime) || pncRiskFactorAnalysis !== '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
               }
             }
           ]

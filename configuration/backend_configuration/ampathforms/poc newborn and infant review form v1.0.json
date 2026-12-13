@@ -918,7 +918,7 @@
           }
         },
         {
-          "label": "Early infant diagnosis of HIV",
+          "label": "Early Infant Diagnosis of HIV",
           "isExpanded": "true",
           "questions": [
             {
@@ -1007,31 +1007,7 @@
               "hide": {
                 "hideWhenExpression": "!((postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838') && infantHivBirthTestingDone === 'a899b42e-1350-11df-a1f1-0026b9348838')"
               }
-            },
-            {
-              "id": "sixWeekPCR",
-              "label": "Birth PCR result and 6-week PCR follow-up: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "textarea"
-              },
-              "hide": {
-                "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
-              }
-            },
-            {
-              "id": "sixMonthPCR",
-              "label": "6-week PCR result and 6-month PCR follow-up: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "textarea"
-              },
-              "hide": {
-                "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
-              }
-            }
+            } 
           ]
         },
         {
@@ -1112,19 +1088,8 @@
               "hide": {
                 "hideWhenExpression": "infantHepatitisBExposed !== 'a899b35c-1350-11df-a1f1-0026b9348838' || (hepatitisBBirthDoseAdministered !== 'a899b42e-1350-11df-a1f1-0026b9348838' && hepatitisBImmunoglobulinAdministered !== 'a899b42e-1350-11df-a1f1-0026b9348838')"
               }
-            },
-            {
-              "id": "hepatitisBVaccineFollowup",
-              "label": "Hepatitis B vaccination follow-up: [CONCEPT NEEDED]",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "",
-                "rendering": "textarea"
-              },
-              "hide": {
-                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHepatitisBExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
-              }
             }
+            
           ],
           "hide": {
             "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230')"
@@ -1155,7 +1120,7 @@
             },
             {
               "id": "syphilisTreatment",
-              "label": "If yes, give the congenital syphilis scenario and treatment",
+              "label": "If yes, give the congenital syphilis scenario and treatment:",
               "type": "obs",
               "questionOptions": {
                 "concept": "aa26ba9d-efba-4ad9-9f45-ab8390a6d175",
@@ -1237,7 +1202,7 @@
             },
             {
               "id": "infantBreastMilkSubstituteType",
-              "label": "Specify the type of breast milk substitute",
+              "label": "Specify the type of breast milk substitute:",
               "type": "obs",
               "questionOptions": {
                 "concept": "301c1918-c6d8-4ec9-8d7c-8d3c61cb638a",
@@ -1277,12 +1242,12 @@
         },
         
         {
-          "label": "Clinical notes and next visit",
+          "label": "Clinical Notes and Next Visit",
           "isExpanded": "true",
           "questions": [
             {
               "id": "postnatalClinicalNotes",
-              "label": "Clinical notes",
+              "label": "Clinical notes:",
               "type": "obs",
               "questionOptions": {
                 "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
