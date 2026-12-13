@@ -337,7 +337,7 @@
                   "id": "transferIn",
                   "questionOptions": {
                     "rendering": "text",
-                    "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953"
+                    "concept": "99f8ac81-cea1-43eb-88fb-29a9ea2d77cf"
                   },
                   "type": "obs",
                   "validators": [
@@ -2977,278 +2977,8 @@
               ],
               "id": "tbSymptoms",
               "hide": {
-                "hideWhenExpression": "age < 15 || (onTbTreatment === 'a899b35c-1350-11df-a1f1-0026b9348838') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
+                "hideWhenExpression": "onTbTreatment === 'a899b35c-1350-11df-a1f1-0026b9348838'"
               }
-            },
-            {
-              "label": "Is chest X-ray service available for this client today?",
-              "id": "xrayService",
-              "questionOptions": {
-                "concept": "ab0d9436-1096-4fc4-ae3e-777ea50d6688",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ],
-                "rendering": "select"
-              },
-              "type": "obs",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "!isEmpty(age < 15 ? pediatricTbSymptoms : tbSymptoms) && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], age < 15 ? pediatricTbSymptoms : tbSymptoms) && isEmpty(myValue)",
-                  "message": "Patient has been marked as having TB symptoms. This question is required."
-                }
-              ],
-              "hide": {
-                "hideWhenExpression": "true"
-              },
-              "alert": {
-                "alertWhenExpression": "myValue === 'a899b35c-1350-11df-a1f1-0026b9348838'",
-                "message": "Chest X-ray service is available. Please order chest xray."
-              }
-            },
-            {
-              "type": "obsGroup",
-              "label": "Chest X-ray investigation",
-              "id": "tbCxrInvestigation",
-              "questionOptions": {
-                "concept": "af46861e-597a-48a3-b3d4-a134d0b1c5fa",
-                "rendering": "group"
-              },
-              "hide": {
-                "hideWhenExpression": "(onTbTreatment === 'a899b35c-1350-11df-a1f1-0026b9348838' || isEmpty(age < 15 ? pediatricTbSymptoms : tbSymptoms) || arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], age < 15 ? pediatricTbSymptoms : tbSymptoms) || xrayService !== 'a899b35c-1350-11df-a1f1-0026b9348838') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-              },
-              "questions": [
-                {
-                  "label": "Order chest X-ray:",
-                  "id": "tbCxrOrder",
-                  "type": "testOrder",
-                  "questionOptions": {
-                    "rendering": "repeating",
-                    "orderSettingUuid": "6f0c9a92-6f24-11e3-af88-005056821db0",
-                    "orderType": "testorder",
-                    "selectableOrders": [
-                      {
-                        "concept": "a8908192-1350-11df-a1f1-0026b9348838",
-                        "label": "CXR"
-                      }
-                    ]
-                  },
-                  "validators": [
-                    {
-                      "type": "js_expression",
-                      "failsWhenExpression": "xrayService === 'a899b35c-1350-11df-a1f1-0026b9348838' && isEmpty(myValue)",
-                      "message": "Place the CXR order before continuing."
-                    }
-                  ],
-                  "hide": {
-                    "hideWhenExpression": "(xrayService !== 'a899b35c-1350-11df-a1f1-0026b9348838') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-                  }
-                },
-                {
-                  "label": "CXR result:",
-                  "id": "tbCxrResult",
-                  "questionOptions": {
-                    "concept": "a8908192-1350-11df-a1f1-0026b9348838",
-                    "answers": [
-                      {
-                        "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
-                        "label": "Normal"
-                      },
-                      {
-                        "concept": "54c176e0-aa5e-447a-9cc8-2b29ffe986ad",
-                        "label": "Abnormal"
-                      }
-                    ],
-                    "showDate": "true",
-                    "rendering": "select",
-                    "shownDateOptions": {
-                      "validators": [
-                        {
-                          "type": "date"
-                        },
-                        {
-                          "type": "js_expression",
-                          "failsWhenExpression": "!isEmpty(tbCxrResult) && isEmpty(myValue)",
-                          "message": "Date of result is required."
-                        }
-                      ],
-                      "hide": {
-                        "hideWhenExpression": "isEmpty(tbCxrResult)"
-                      }
-                    }
-                  },
-                  "type": "obs",
-                  "validators": [
-                    {
-                      "type": "js_expression",
-                      "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(cxrResult)",
-                      "message": "CXR has already been entered in Test Results. Clear one of the two CXR result fields."
-                    }
-                  ],
-                  "hide": {
-                    "hideWhenExpression": "(xrayService !== 'a899b35c-1350-11df-a1f1-0026b9348838') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-                  }
-                },
-                {
-                  "label": "If abnormal, indicate:",
-                  "type": "obs",
-                  "id": "tbCxrResult1",
-                  "questionOptions": {
-                    "concept": "a8908192-1350-11df-a1f1-0026b9348838",
-                    "rendering": "select",
-                    "answers": [
-                      {
-                        "concept": "a8a6aa3a-1350-11df-a1f1-0026b9348838",
-                        "label": "Cardiomegaly"
-                      },
-                      {
-                        "concept": "a8ae8c1e-1350-11df-a1f1-0026b9348838",
-                        "label": "Cavitary"
-                      },
-                      {
-                        "concept": "a8ae8a66-1350-11df-a1f1-0026b9348838",
-                        "label": "Diffuse abn/non-miliary"
-                      },
-                      {
-                        "concept": "a8ae8980-1350-11df-a1f1-0026b9348838",
-                        "label": "Infiltrate"
-                      },
-                      {
-                        "concept": "a89a77ce-1350-11df-a1f1-0026b9348838",
-                        "label": "Miliary"
-                      },
-                      {
-                        "concept": "a89a76fc-1350-11df-a1f1-0026b9348838",
-                        "label": "Pleural effusion"
-                      },
-                      {
-                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
-                        "label": "Other"
-                      }
-                    ]
-                  },
-                  "validators": [],
-                  "hide": {
-                    "hideWhenExpression": "(tbCxrResult !== '54c176e0-aa5e-447a-9cc8-2b29ffe986ad') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-                  }
-                }
-              ]
-            },
-            {
-              "label": "Is CRP test available for this client today?",
-              "id": "crpTestAvailable",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "50ddc738-3168-4e78-8076-78e9f82e3ce6",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ],
-                "rendering": "select"
-              },
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "((hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) === 'fa5a4dd8-60cd-4085-80b6-4aea76809926' || (hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) === 'a896f3a6-1350-11df-a1f1-0026b9348838') && ((!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) === 'a899e7b4-1350-11df-a1f1-0026b9348838' && isEmpty(myValue))",
-                  "message": "The CXR result is normal. Indicate whether CRP testing is available."
-                }
-              ],
-              "hide": {
-                "hideWhenExpression": "(((hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) !== 'fa5a4dd8-60cd-4085-80b6-4aea76809926' && (hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) !== 'a896f3a6-1350-11df-a1f1-0026b9348838') || isEmpty(xrayService) || xrayService !== 'a899b35c-1350-11df-a1f1-0026b9348838' || ((!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) !== 'a899e7b4-1350-11df-a1f1-0026b9348838')) || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-              }
-            },
-            {
-              "type": "obsGroup",
-              "label": "CRP investigation",
-              "id": "tbCrpInvestigation",
-              "questionOptions": {
-                "concept": "af46861e-597a-48a3-b3d4-a134d0b1c5fa",
-                "rendering": "group"
-              },
-              "hide": {
-                "hideWhenExpression": "(((hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) !== 'fa5a4dd8-60cd-4085-80b6-4aea76809926' && (hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) !== 'a896f3a6-1350-11df-a1f1-0026b9348838') || (onTbTreatment === 'a899b35c-1350-11df-a1f1-0026b9348838' || isEmpty(age < 15 ? pediatricTbSymptoms : tbSymptoms) || arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], age < 15 ? pediatricTbSymptoms : tbSymptoms) || xrayService !== 'a899b35c-1350-11df-a1f1-0026b9348838' || (!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) !== 'a899e7b4-1350-11df-a1f1-0026b9348838' || crpTestAvailable !== 'a899b35c-1350-11df-a1f1-0026b9348838')) || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-              },
-              "questions": [
-                {
-                  "label": "Order CRP:",
-                  "id": "tbCrpOrder",
-                  "type": "testOrder",
-                  "questionInfo": "The CXR result is normal and CRP testing is available. Place the CRP order before entering its result.",
-                  "questionOptions": {
-                    "rendering": "repeating",
-                    "orderSettingUuid": "6f0c9a92-6f24-11e3-af88-005056821db0",
-                    "orderType": "testorder",
-                    "selectableOrders": [
-                      {
-                        "concept": "9465b8a5-aa52-4abc-9c4b-c0bc1d9d4634",
-                        "label": "CRP"
-                      }
-                    ]
-                  },
-                  "hide": {
-                    "hideWhenExpression": "((hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) === 'a896d2cc-1350-11df-a1f1-0026b9348838' || isEmpty(crpTestAvailable) || crpTestAvailable !== 'a899b35c-1350-11df-a1f1-0026b9348838') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-                  },
-                  "validators": [
-                    {
-                      "type": "js_expression",
-                      "failsWhenExpression": "crpTestAvailable === 'a899b35c-1350-11df-a1f1-0026b9348838' && isEmpty(myValue)",
-                      "message": "CRP testing is available. Place the CRP order before continuing."
-                    }
-                  ]
-                },
-                {
-                  "type": "obs",
-                  "label": "CRP result:",
-                  "id": "tbCrpResult",
-                  "questionOptions": {
-                    "concept": "9465b8a5-aa52-4abc-9c4b-c0bc1d9d4634",
-                    "rendering": "number",
-                    "showDate": "true",
-                    "shownDateOptions": {
-                      "validators": [
-                        {
-                          "type": "date"
-                        },
-                        {
-                          "type": "js_expression",
-                          "failsWhenExpression": "!isEmpty(tbCrpResult) && isEmpty(myValue)",
-                          "message": "Date of result is required."
-                        }
-                      ],
-                      "hide": {
-                        "hideWhenExpression": "isEmpty(tbCrpResult)"
-                      }
-                    }
-                  },
-                  "validators": [
-                    {
-                      "type": "decimal",
-                      "decimalPlace": 1
-                    },
-                    {
-                      "type": "js_expression",
-                      "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(crpResult)",
-                      "message": "CRP has already been entered in Test Results. Clear one of the two CRP result fields."
-                    }
-                  ],
-                  "hide": {
-                    "hideWhenExpression": "((hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : (!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) === 'a896d2cc-1350-11df-a1f1-0026b9348838' || isEmpty(crpTestAvailable) || crpTestAvailable !== 'a899b35c-1350-11df-a1f1-0026b9348838') || (hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
-                  }
-                }
-              ]
             },
             {
               "label": "TB screening outcome:",
@@ -3257,7 +2987,7 @@
               "readonly": true,
               "questionOptions": {
                 "calculate": {
-                  "calculateExpression": "(hivVisitType === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : !isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896d2cc-1350-11df-a1f1-0026b9348838' && xrayService === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) === 'a899e7b4-1350-11df-a1f1-0026b9348838' ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : onTbTreatment === 'a899b35c-1350-11df-a1f1-0026b9348838' ? 'a8afcc82-1350-11df-a1f1-0026b9348838' : !isEmpty(age < 15 ? pediatricTbSymptoms : tbSymptoms) && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], age < 15 ? pediatricTbSymptoms : tbSymptoms) ? '260e6d24-1634-4467-a070-e8359f6827f7' : arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], age < 15 ? pediatricTbSymptoms : tbSymptoms) ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : xrayService === 'a899b42e-1350-11df-a1f1-0026b9348838' ? '260e6d24-1634-4467-a070-e8359f6827f7' : xrayService === 'a899b35c-1350-11df-a1f1-0026b9348838' && !isEmpty(!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) && (!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) !== 'a899e7b4-1350-11df-a1f1-0026b9348838' ? '260e6d24-1634-4467-a070-e8359f6827f7' : xrayService === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) === 'a899e7b4-1350-11df-a1f1-0026b9348838' && crpTestAvailable === 'a899b42e-1350-11df-a1f1-0026b9348838' ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : xrayService === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) === 'a899e7b4-1350-11df-a1f1-0026b9348838' && !isEmpty(!isEmpty(tbCrpResult) ? tbCrpResult : crpResult) && (!isEmpty(tbCrpResult) ? tbCrpResult : crpResult) > 5 ? '260e6d24-1634-4467-a070-e8359f6827f7' : xrayService === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(tbCxrResult) ? tbCxrResult : cxrResult) === 'a899e7b4-1350-11df-a1f1-0026b9348838' && !isEmpty(!isEmpty(tbCrpResult) ? tbCrpResult : crpResult) && (!isEmpty(tbCrpResult) ? tbCrpResult : crpResult) <= 5 ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : ''"
+                  "calculateExpression": "(!isEmpty(tbSymptoms) && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], tbSymptoms)) || (!isEmpty(pediatricTbSymptoms) && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], pediatricTbSymptoms)) ? '260e6d24-1634-4467-a070-e8359f6827f7' : (!isEmpty(tbSymptoms) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], tbSymptoms)) || (!isEmpty(pediatricTbSymptoms) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], pediatricTbSymptoms)) ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : ''"
                 },
                 "concept": "02ad9357-b996-4530-b1a4-aff91a105383",
                 "answers": [
@@ -3291,7 +3021,7 @@
                 "message": "Presumptive TB: proceed with the appropriate TB diagnostic pathway."
               },
               "hide": {
-                "hideWhenExpression": "(hivVisitType === \"20838ff5-7a28-4877-889c-300155627a6f\")"
+                "hideWhenExpression": "onTbTreatment === 'a899b35c-1350-11df-a1f1-0026b9348838'"
               }
             },
             {
@@ -3613,28 +3343,21 @@
               "label": "Reason for hospitalization:",
               "id": "hospReason",
               "questionOptions": {
-                "concept": "a8a07a48-1350-11df-a1f1-0026b9348838",
+                "concept": "97fbc848-8260-4b84-bf0e-190a74e31ff3",
                 "rendering": "textarea",
                 "rows": 3
               },
               "type": "obs",
+              "required": "true",
               "validators": [
                 {
-                  "type": "conditionalAnswered",
-                  "message": "Providing diagnosis but didn't answer that patient was hospitalized in question",
-                  "referenceQuestionId": "wasHospitalized",
-                  "referenceQuestionAnswers": [
-                    "a899b35c-1350-11df-a1f1-0026b9348838"
-                  ]
-                },
-                {
                   "type": "js_expression",
-                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(wasHospitalized) && wasHospitalized === 'a899b35c-1350-11df-a1f1-0026b9348838'",
-                  "message": "Patient previously marked as hospitalized. Please provide hospitalization reason."
+                  "failsWhenExpression": "wasHospitalized === 'a899b35c-1350-11df-a1f1-0026b9348838' && isEmpty(myValue)",
+                  "message": "Patient has been marked as previously hospitalized. Please enter the reason for hospitalization."
                 }
               ],
               "hide": {
-                "hideWhenExpression": "(!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896d2cc-1350-11df-a1f1-0026b9348838' || ((!isEmpty(chronicIllnesses) && arrayContains(chronicIllnesses, 'a89ace7c-1350-11df-a1f1-0026b9348838') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838') === 'a896f3a6-1350-11df-a1f1-0026b9348838' && hivVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838') || wasHospitalized !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                "hideWhenExpression": "wasHospitalized !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
@@ -4128,7 +3851,7 @@
               "type": "obs",
               "id": "preconceptionCare",
               "questionOptions": {
-                "concept": "<<NEW: PRECONCEPTION CARE RECEIVED>>",
+                "concept": "077fd928-aac3-4fe1-a3df-233f6d2d1710",
                 "rendering": "select",
                 "answers": [
                   {
@@ -5087,7 +4810,7 @@
         },
         {
           "label": "System examination",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "System examination",
@@ -5125,7 +4848,16 @@
                 ]
               },
               "validators": []
-            },
+            }
+          ]
+        },
+        {
+          "label": "Abdominal examination",
+          "isExpanded": true,
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a89c6700-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Fundal height (Weeks):",
               "id": "fundalHeight",
@@ -5257,7 +4989,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(systemExamination, 'a89c6700-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Examination of external genitalia",
+          "isExpanded": true,
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a899c2fc-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Examination of external genitalia:",
               "id": "examGenitalia",
@@ -5387,7 +5128,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(systemExamination, 'a899c2fc-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Central nervous system",
+          "isExpanded": true,
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a899c4be-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Central nervous system",
               "type": "obs",
@@ -5418,7 +5168,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(systemExamination, 'a899c4be-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Cardiovascular",
+          "isExpanded": true,
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, '9abffb9c-7c56-4e0f-8c69-dc7824ad970d')"
+          },
+          "questions": [
             {
               "label": "Cardiovascular",
               "type": "obs",
@@ -5472,7 +5231,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(systemExamination, '9abffb9c-7c56-4e0f-8c69-dc7824ad970d')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Respiratory examination",
+          "isExpanded": true,
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a8b0f31e-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Respiratory examination - findings:",
               "id": "respiratoryExamFindings",
@@ -5487,22 +5255,87 @@
               "hide": {
                 "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a8b0f31e-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Musculoskeletal system",
+          "isExpanded": true,
+          "hide": {
+            "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
-              "label": "Musculoskeletal system?",
+              "label": "Musculoskeletal examination findings:",
               "id": "musculoskeletalSystem",
               "required": "true",
               "questionOptions": {
-                "rendering": "textarea",
-                "rows": 3,
-                "concept": "a80f32d7-43a8-41ce-aea8-0581b67af82b"
+                "rendering": "multiCheckbox",
+                "concept": "a899f2ae-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838",
+                    "label": "Abnormal"
+                  },
+                  {
+                    "concept": "a8a774b0-1350-11df-a1f1-0026b9348838",
+                    "label": "Joint swelling"
+                  },
+                  {
+                    "concept": "a8a775a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Muscle tenderness"
+                  },
+                  {
+                    "concept": "51c1c37c-5838-4bf3-b0ea-81e44f447f17",
+                    "label": "Spinal swelling"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
               },
               "type": "obs",
-              "validators": [],
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContains(myValue, 'a899e7b4-1350-11df-a1f1-0026b9348838') && myValue.length > 1",
+                  "message": "Normal cannot be selected together with other findings."
+                }
+              ],
               "hide": {
                 "hideWhenExpression": "!arrayContains(systemExamination, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
               }
             },
+            {
+              "label": "Other musculoskeletal finding (specify):",
+              "id": "musculoskeletalOther",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "textarea",
+                "rows": 3,
+                "concept": "73b4c140-6ef2-4723-bb15-d7eef405dea7"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(systemExamination) || !arrayContains(systemExamination, 'a899c3d8-1350-11df-a1f1-0026b9348838') || isEmpty(musculoskeletalSystem) || !arrayContains(musculoskeletalSystem, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Weight gain",
+          "isExpanded": true,
+          "questions": [
             {
               "label": "Achieved expected weight gain?",
               "type": "obs",
@@ -5523,7 +5356,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(visitStage) || visitStage !== '244b67bf-da2d-4009-9bc9-91a52a92defe') || !arrayContains(systemExamination, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
+                "hideWhenExpression": "isEmpty(visitStage) || visitStage !== '244b67bf-da2d-4009-9bc9-91a52a92defe'"
               },
               "validators": []
             },
@@ -5547,7 +5380,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(expectedWeightGain) || expectedWeightGain !== 'a899b42e-1350-11df-a1f1-0026b9348838') || !arrayContains(systemExamination, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
+                "hideWhenExpression": "isEmpty(expectedWeightGain) || expectedWeightGain !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
               },
               "validators": [
                 {

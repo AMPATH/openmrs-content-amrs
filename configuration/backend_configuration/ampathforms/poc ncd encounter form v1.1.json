@@ -632,67 +632,7 @@
                 "hideWhenExpression": "isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838'"
               }
             },
-            {
-              "label": "Patient covered by SHIF/SHA:",
-              "required": false,
-              "id": "nhif",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "1899d98e-46df-437f-bd86-472d37fa3278",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ]
-              },
-              "type": "obs",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "!(visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1') && isEmpty(myValue)",
-                  "message": "Please complete patient covered by shif/sha."
-                }
-              ],
-              "hide": {
-                "hideWhenExpression": "visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
-              }
-            },
-            {
-              "label": "What is the patient's SHIF/SHA status?",
-              "id": "nhifStatus",
-              "questionInfo": "Indicate if the patient has been remitting monthly contributions towards the SHIF/SHA medical cover.",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "ab0f59a7-963e-4a8b-860d-2ef6b15b8f97",
-                "answers": [
-                  {
-                    "concept": "b058a9ad-a0e4-4b37-9214-75b8aed1eaa4",
-                    "label": "Active"
-                  },
-                  {
-                    "concept": "dd373348-1a7f-4625-9e69-9904fa1cc9c7",
-                    "label": "Inactive"
-                  }
-                ]
-              },
-              "type": "obs",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "!(visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' || nhif !== 'a899b35c-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
-                  "message": "Please complete what is the patient's shif/sha status."
-                }
-              ],
-              "hide": {
-                "hideWhenExpression": "visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' || nhif !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
-              },
-              "required": false
-            },
+            
             {
               "label": "Treatment supporters name:",
               "type": "obs",

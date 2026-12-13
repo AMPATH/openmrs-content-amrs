@@ -626,7 +626,11 @@
                 }
               ],
               "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8aae050-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8aae050-1350-11df-a1f1-0026b9348838')",
-              "id": "dateDelivery"
+              "id": "dateDelivery",
+              "alert": {
+                "alertWhenExpression": "!isEmpty(myValue) && (new moment(myValue)).isBefore((new moment()).subtract(1, 'years'), 'day')",
+                "message": "Please note: The date of delivery entered is more than one year ago. Kindly confirm that it is correct."
+              }
             },
             {
               "label": "Place of delivery:",
@@ -728,221 +732,6 @@
               "alert": {
                 "alertWhenExpression": "!isEmpty(myValue) && hepBExposureStatus === 'a899b35c-1350-11df-a1f1-0026b9348838'",
                 "message": "Notice: Infant requires a Hepatitis B test order"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Baby Examination (Postnatal Care - Baby)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Postpartum visit timing baby:",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "6db3be5f-ad58-4d87-a66e-e7adaba3654d",
-                "answers": [
-                  {
-                    "concept": "a77c0d06-d1a2-4c56-bf9a-eaf5aa388129",
-                    "label": "0-48 hours"
-                  },
-                  {
-                    "concept": "a4a4f118-b4f6-48cf-ad91-271d375b6230",
-                    "label": "3-14 days"
-                  },
-                  {
-                    "concept": "fbb01e3b-7e6b-4569-ad36-c0602e818228",
-                    "label": "4-6 weeks"
-                  },
-                  {
-                    "concept": "2f8f4fda-4d58-427a-939a-0180f1346146",
-                    "label": "4-6 months"
-                  },
-                  {
-                    "concept": "3caa23d0-13ab-40c1-ba24-b8c137c07ec3",
-                    "label": "> 6 months"
-                  }
-                ]
-              },
-              "id": "babyVisitTime"
-            },
-            {
-              "label": "General condition of baby:",
-              "id": "babyGeneralCondition",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "382b6906-92eb-485e-a843-809df257a249",
-                "answers": [
-                  {
-                    "label": "Well",
-                    "concept": "81033c9e-80d4-445a-9899-3a6a9c9520ee"
-                  },
-                  {
-                    "label": "Unwell",
-                    "concept": "a89de2d8-1350-11df-a1f1-0026b9348838"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Exclusive breastfeeding:",
-              "id": "babyExclusiveBreastfeeding",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "0d88e098-1623-467c-bbf5-d3e8060352ee",
-                "answers": [
-                  {
-                    "label": "Yes",
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "No",
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "Unknown",
-                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Breastfeeding positioning:",
-              "id": "babyBfPositioning",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "cf05e9b1-3073-4768-b5e9-43ccb3edadc1",
-                "answers": [
-                  {
-                    "label": "Correct",
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "Not correct",
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
-                  }
-                ]
-              },
-              "hide": {
-                "hideWhenExpression": "isEmpty(babyExclusiveBreastfeeding) || babyExclusiveBreastfeeding !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
-              }
-            },
-            {
-              "label": "Breastfeeding attachment:",
-              "id": "babyBfAttachment",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "011f3a06-ad69-4e7a-82b0-4c2456f7fd5f",
-                "answers": [
-                  {
-                    "label": "Good",
-                    "concept": "a8b0f882-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "Poor",
-                    "concept": "fdaf8b47-ea14-4d28-80fa-e1da58a30e8b"
-                  }
-                ]
-              },
-              "hide": {
-                "hideWhenExpression": "isEmpty(babyExclusiveBreastfeeding) || babyExclusiveBreastfeeding !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
-              }
-            },
-            {
-              "label": "Umbilical cord status:",
-              "id": "babyCordStatus",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "c95f075d-34eb-407a-be23-066ed5996cee",
-                "answers": [
-                  {
-                    "label": "Clean",
-                    "concept": "25136dd1-625e-458a-9574-c5c82bdf5f62"
-                  },
-                  {
-                    "label": "Dry",
-                    "concept": "ac1df7e6-cc78-4cb6-b3c6-aeef7cfb8182"
-                  },
-                  {
-                    "label": "Infected",
-                    "concept": "a8a49830-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "Other (specify)",
-                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Cord status - other (specify):",
-              "id": "babyCordStatusOther",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c"
-              },
-              "rows": 3,
-              "hide": {
-                "hideWhenExpression": "isEmpty(babyCordStatus) || babyCordStatus !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838'"
-              }
-            },
-            {
-              "label": "Baby Irritable:",
-              "id": "babyIrritable",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "0ba59c06-e87a-48e7-b4fd-895cf0c22bd2",
-                "answers": [
-                  {
-                    "label": "Yes",
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "No",
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Any other problem:",
-              "id": "babyOtherProblem",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c"
-              },
-              "rows": 3
-            },
-            {
-              "label": "Immunization started:",
-              "id": "babyImmunizationStarted",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "9bdf8249-35f4-4320-93f4-e464645ff633",
-                "answers": [
-                  {
-                    "label": "Yes",
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "No",
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
-                  },
-                  {
-                    "label": "Unknown",
-                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
-                  }
-                ]
               }
             }
           ]
@@ -1220,7 +1009,16 @@
                 ]
               },
               "validators": []
-            },
+            }
+          ]
+        },
+        {
+          "label": "Abdominal examination",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!arrayContains(rosSystem, 'a899f04c-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Uterus involution:",
               "type": "obs",
@@ -1268,7 +1066,7 @@
               "id": "rosUterineTone",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: UTERINE TONE>>",
+                "concept": "a8a49768-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
                     "concept": "b520471a-127e-4783-ae84-686879d23e41",
@@ -1393,7 +1191,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(rosSystem, 'a899f04c-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Perineum examination",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!arrayContains(rosSystem, 'b4e02ea8-9c08-407b-b65a-d0aa002a7f0b')"
+          },
+          "questions": [
             {
               "label": "Tears/episiotomy: repaired:",
               "type": "obs",
@@ -1546,7 +1353,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(rosSystem, 'b4e02ea8-9c08-407b-b65a-d0aa002a7f0b')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Central nervous system",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!arrayContains(rosSystem, 'a899c4be-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Central nervous system:",
               "type": "obs",
@@ -1581,7 +1397,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(rosSystem, 'a899c4be-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Cardiovascular",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!arrayContains(rosSystem, '9abffb9c-7c56-4e0f-8c69-dc7824ad970d')"
+          },
+          "questions": [
             {
               "label": "Cardiovascular:",
               "type": "obs",
@@ -1635,7 +1460,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(rosSystem, '9abffb9c-7c56-4e0f-8c69-dc7824ad970d')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Musculoskeletal",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!arrayContains(rosSystem, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Musculoskeletal system?",
               "id": "musculoskeletalSystem",
@@ -1650,7 +1484,16 @@
               "hide": {
                 "hideWhenExpression": "!arrayContains(rosSystem, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
               }
-            },
+            }
+          ]
+        },
+        {
+          "label": "Respiratory examination",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!arrayContains(rosSystem, 'a8b0f31e-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
             {
               "label": "Respiratory examination - findings:",
               "id": "respiratoryExamFindings",
@@ -1725,12 +1568,12 @@
               "validators": []
             },
             {
-              "label": "Passed urine:",
+              "label": "Passed urine?:",
               "type": "obs",
               "id": "pncPassedUrine",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: PASSED URINE AFTER CHILDBIRTH>>",
+                "concept": "5f26d17f-e36b-4e72-b8d3-c7b8875e503e",
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -1743,6 +1586,123 @@
                 ]
               },
               "required": "true"
+            },
+            {
+              "label": "If yes, urinary incontinence?:",
+              "type": "obs",
+              "id": "pncUrineControl",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "09c62718-c132-4c8c-8430-5de7d15a770b",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Urine bag/catheter in situ?",
+              "type": "obs",
+              "id": "pncCatheterInsitu",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "b0763039-0477-4b07-be56-6c217ef3e02a",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838' || pncUrineControl !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Catheter due for removal?:",
+              "type": "obs",
+              "id": "pncCatheterDueRemoval",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "eca2739b-cf1f-456e-b1d8-caba54949765",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838' || pncUrineControl !== 'a899b35c-1350-11df-a1f1-0026b9348838' || pncCatheterInsitu !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Amount (mls):",
+              "type": "obs",
+              "id": "pncUrineAmount",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "b89f64a7-ee52-473d-927f-2729ada780ab",
+                "min": "0"
+              },
+              "hide": {
+                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838' || pncUrineControl !== 'a899b35c-1350-11df-a1f1-0026b9348838' || pncCatheterInsitu !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Urine colour (appearance):",
+              "type": "obs",
+              "id": "pncUrineColour",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "d2c8a492-bbec-4609-878d-fc0e5e020bcf",
+                "answers": [
+                  {
+                    "concept": "848de614-1c21-4d5b-805c-cadd9c5fb1b3",
+                    "label": "Colourless"
+                  },
+                  {
+                    "concept": "887adc2f-7e80-46e7-acb6-3b41a6066801",
+                    "label": "Red"
+                  },
+                  {
+                    "concept": "8d32073f-11f8-4cb1-a75a-739804b03345",
+                    "label": "Light yellow"
+                  },
+                  {
+                    "concept": "3229c645-16e1-41ac-9373-0346ebc85716",
+                    "label": "Yellow green"
+                  },
+                  {
+                    "concept": "ef094f6a-82f6-4d1d-afe4-26e61b1c970f",
+                    "label": "Dark yellow"
+                  },
+                  {
+                    "concept": "9cf42ab8-d393-4fda-80e4-024cfb515865",
+                    "label": "Brown"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
             },
             {
               "label": "Pain score (0-10, 10 being worst):",
@@ -1769,7 +1729,7 @@
                     "label": "Perineum"
                   },
                   {
-                    "concept": "<<NEW: INCISION SITE>>",
+                    "concept": "41b217e2-9d41-4c2c-a4e5-a7be2fefa0e7",
                     "label": "Incision site"
                   },
                   {
@@ -1868,7 +1828,7 @@
               "id": "pncThromboRisk",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: POSTPARTUM THROMBOEMBOLISM RISK CATEGORY>>",
+                "concept": "03019f05-7e81-4bbe-a24c-bf6e8188e566",
                 "answers": [
                   {
                     "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
@@ -1891,14 +1851,14 @@
               "id": "pncThromboLowRiskPlan",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: THROMBOPROPHYLAXIS PLAN>>",
+                "concept": "114f9886-ddaa-460e-b2c8-64404cba2d02",
                 "answers": [
                   {
-                    "concept": "<<NEW: EARLY AMBULATION>>",
+                    "concept": "31b95466-7a6d-4a38-a7e7-678d91dbfa9c",
                     "label": "Early ambulation"
                   },
                   {
-                    "concept": "<<NEW: ADEQUATE HYDRATION>>",
+                    "concept": "a89ccba0-1350-11df-a1f1-0026b9348838",
                     "label": "Adequate hydration"
                   }
                 ]
@@ -1913,14 +1873,14 @@
               "id": "pncThromboModRiskPlan",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: THROMBOPROPHYLAXIS PLAN>>",
+                "concept": "0c2c7041-cf2d-47da-9241-a10e4abea6e8",
                 "answers": [
                   {
-                    "concept": "<<NEW: COMPRESSION STOCKINGS>>",
+                    "concept": "ff29f0df-c61f-4e3a-8878-e626ff790ed4",
                     "label": "Compression stocking"
                   },
                   {
-                    "concept": "<<NEW: MONITOR FOR ACUTE SYMPTOMS>>",
+                    "concept": "5765ade6-93ca-40c3-b56f-de6d112a883e",
                     "label": "Monitor for acute symptoms"
                   }
                 ]
@@ -1935,7 +1895,7 @@
               "id": "pncThromboHighRiskPlan",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: THROMBOPROPHYLAXIS PLAN>>",
+                "concept": "0c2c7041-cf2d-47da-9241-a10e4abea6e8",
                 "answers": [
                   {
                     "concept": "7780d18a-7760-4b7c-b61d-e34ba573d3dc",
@@ -1957,129 +1917,6 @@
               },
               "hide": {
                 "hideWhenExpression": "pncThromboRisk !== '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Urine",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "If yes, voluntary or involuntary?",
-              "type": "obs",
-              "id": "pncUrineControl",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "<<NEW: URINE PASSAGE CONTROL>>",
-                "answers": [
-                  {
-                    "concept": "<<NEW: VOLUNTARY>>",
-                    "label": "Voluntary"
-                  },
-                  {
-                    "concept": "09c62718-c132-4c8c-8430-5de7d15a770b",
-                    "label": "Involuntary"
-                  }
-                ]
-              },
-              "hide": {
-                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
-              }
-            },
-            {
-              "label": "Urine bag/catheter in situ:",
-              "type": "obs",
-              "id": "pncCatheterInsitu",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "b0763039-0477-4b07-be56-6c217ef3e02a",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ]
-              },
-              "hide": {
-                "hideWhenExpression": "pncPassedUrine !== 'a899b35c-1350-11df-a1f1-0026b9348838' || pncUrineControl !== '09c62718-c132-4c8c-8430-5de7d15a770b'"
-              }
-            },
-            {
-              "label": "Due for removal:",
-              "type": "obs",
-              "id": "pncCatheterDueRemoval",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "<<NEW: URINARY CATHETER DUE FOR REMOVAL>>",
-                "answers": [
-                  {
-                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
-                    "label": "No"
-                  }
-                ]
-              },
-              "hide": {
-                "hideWhenExpression": "pncCatheterInsitu !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
-              }
-            },
-            {
-              "label": "Amount (mls):",
-              "type": "obs",
-              "id": "pncUrineAmount",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "<<NEW: URINE OUTPUT (ML)>>",
-                "min": "0"
-              },
-              "hide": {
-                "hideWhenExpression": "pncCatheterInsitu !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
-              }
-            },
-            {
-              "label": "Colour (appearance):",
-              "type": "obs",
-              "id": "pncUrineColour",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "d2c8a492-bbec-4609-878d-fc0e5e020bcf",
-                "answers": [
-                  {
-                    "concept": "848de614-1c21-4d5b-805c-cadd9c5fb1b3",
-                    "label": "Colourless"
-                  },
-                  {
-                    "concept": "887adc2f-7e80-46e7-acb6-3b41a6066801",
-                    "label": "Red"
-                  },
-                  {
-                    "concept": "8d32073f-11f8-4cb1-a75a-739804b03345",
-                    "label": "Light yellow"
-                  },
-                  {
-                    "concept": "3229c645-16e1-41ac-9373-0346ebc85716",
-                    "label": "Yellow green"
-                  },
-                  {
-                    "concept": "ef094f6a-82f6-4d1d-afe4-26e61b1c970f",
-                    "label": "Dark yellow"
-                  },
-                  {
-                    "concept": "9cf42ab8-d393-4fda-80e4-024cfb515865",
-                    "label": "Brown"
-                  }
-                ]
-              },
-              "hide": {
-                "hideWhenExpression": "pncCatheterInsitu !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
@@ -2646,14 +2483,14 @@
               },
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: PAIN MANAGEMENT>>",
+                "concept": "72809773-f6ca-4471-8161-fe84c49ea945",
                 "answers": [
                   {
-                    "concept": "<<NEW: PHARMACOLOGICAL PAIN MANAGEMENT>>",
+                    "concept": "20ea9ef9-ab59-4eaf-8db3-48f952b67f83",
                     "label": "Pain management, pharmacological"
                   },
                   {
-                    "concept": "<<NEW: NON-PHARMACOLOGICAL PAIN MANAGEMENT>>",
+                    "concept": "744d5169-2966-4eca-a12c-18868ca50009",
                     "label": "Pain management, non pharmacological"
                   }
                 ]
@@ -2669,7 +2506,7 @@
                 "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838"
               },
               "hide": {
-                "hideWhenExpression": "isEmpty(pncPainScore) || pncPainScore < 1 || pncPainScore > 10 || isEmpty(pncPainManagement) || !arrayContains(pncPainManagement, '<<NEW: PHARMACOLOGICAL PAIN MANAGEMENT>>')"
+                "hideWhenExpression": "isEmpty(pncPainScore) || pncPainScore < 1 || pncPainScore > 10 || isEmpty(pncPainManagement) || !arrayContains(pncPainManagement, '20ea9ef9-ab59-4eaf-8db3-48f952b67f83')"
               }
             },
             {
@@ -2678,10 +2515,10 @@
               "id": "pncNonPharmPain",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: NON-PHARMACOLOGICAL PAIN MANAGEMENT>>",
+                "concept": "744d5169-2966-4eca-a12c-18868ca50009",
                 "answers": [
                   {
-                    "concept": "<<NEW: GENTLE EXTERNAL WASH>>",
+                    "concept": "0949cb50-7fb7-4f0c-ab51-194afed2f0f5",
                     "label": "Gentle external wash"
                   },
                   {
@@ -2695,7 +2532,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "isEmpty(pncPainScore) || pncPainScore < 1 || pncPainScore > 10 || isEmpty(pncPainManagement) || !arrayContains(pncPainManagement, '<<NEW: NON-PHARMACOLOGICAL PAIN MANAGEMENT>>')"
+                "hideWhenExpression": "isEmpty(pncPainScore) || pncPainScore < 1 || pncPainScore > 10 || isEmpty(pncPainManagement) || !arrayContains(pncPainManagement, '744d5169-2966-4eca-a12c-18868ca50009')"
               }
             },
             {
@@ -2704,7 +2541,7 @@
               "id": "pncNasgApplied",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: NON-PNEUMATIC ANTI-SHOCK GARMENT APPLIED>>",
+                "concept": "71760e4e-fe58-475c-9938-19d9bc121672",
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -2723,7 +2560,7 @@
               "id": "pncNasgDueRemoval",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: NASG DUE FOR REMOVAL>>",
+                "concept": "23efccf1-396b-4295-8591-8e1df10257a2",
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -2745,14 +2582,14 @@
               "id": "pncNasgReason",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: REASON NASG NOT REMOVED>>",
+                "concept": "4b37092b-8bab-4417-a110-197cbd72f6c8",
                 "answers": [
                   {
-                    "concept": "<<NEW: MOTHER STILL BLEEDING>>",
+                    "concept": "a8a498ee-1350-11df-a1f1-0026b9348838",
                     "label": "Mother still bleeding"
                   },
                   {
-                    "concept": "<<NEW: UNSTABLE VITAL SIGNS>>",
+                    "concept": "a89d1b28-1350-11df-a1f1-0026b9348838",
                     "label": "Unstable vital signs"
                   }
                 ]
@@ -2767,7 +2604,7 @@
               "id": "pncUbtApplied",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: UTERINE BALLOON TAMPONADE APPLIED>>",
+                "concept": "f9fddf90-6d4f-4949-a414-a8d104bfc4df",
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -2786,7 +2623,7 @@
               "id": "pncUbtDueRemoval",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "<<NEW: UBT DUE FOR REMOVAL>>",
+                "concept": "bfa9854a-ecbf-415f-a727-07c7b6ecc365",
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -2808,14 +2645,14 @@
               "id": "pncUbtReason",
               "questionOptions": {
                 "rendering": "multiCheckbox",
-                "concept": "<<NEW: REASON UBT NOT REMOVED>>",
+                "concept": "1d03d0b4-9050-418f-82fa-20469c81c9e6",
                 "answers": [
                   {
-                    "concept": "<<NEW: MOTHER STILL BLEEDING>>",
+                    "concept": "a8a498ee-1350-11df-a1f1-0026b9348838",
                     "label": "Mother still bleeding"
                   },
                   {
-                    "concept": "<<NEW: UNSTABLE VITAL SIGNS>>",
+                    "concept": "a89d1b28-1350-11df-a1f1-0026b9348838",
                     "label": "Unstable vital signs"
                   }
                 ]
@@ -2886,10 +2723,6 @@
                 "rendering": "multiCheckbox",
                 "concept": "54f50b94-6cbe-45df-b9cb-b529eaf1f1b1",
                 "answers": [
-                  {
-                    "label": "Multivitamin syrup",
-                    "concept": "97e96449-ff7d-44eb-993e-c79911fe1c78"
-                  },
                   {
                     "label": "Folate",
                     "concept": "a8939418-1350-11df-a1f1-0026b9348838"
@@ -3042,16 +2875,7 @@
               "questionOptions": {
                 "rendering": "multiCheckbox",
                 "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
-                "answers": [
-                  {
-                    "concept": "25dc9ae0-02ad-41f5-a458-c592f5d0f584",
-                    "label": "AZT syrup"
-                  },
-                  {
-                    "concept": "b8ebbdaf-986f-4c14-a5e7-ad3d3ba2bba2",
-                    "label": "NVP syrup"
-                  }
-                ]
+                "answers": []
               },
               "validators": [
                 {
@@ -3073,26 +2897,6 @@
                 "rendering": "multiCheckbox",
                 "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
                 "answers": [
-                  {
-                    "concept": "ed267d22-f1a0-4bd0-8c28-d466b04d17c0",
-                    "label": "ABC60mg/3TC30mg/DTG5mg (pALD)"
-                  },
-                  {
-                    "concept": "e4ef489e-0ff1-4876-aab6-0d198cadb6b1",
-                    "label": "ABC120mg/3TC60mg"
-                  },
-                  {
-                    "concept": "644f1d3a-1c22-433a-a437-0fb4110721ce",
-                    "label": "DTG 10mg"
-                  },
-                  {
-                    "concept": "25dc9ae0-02ad-41f5-a458-c592f5d0f584",
-                    "label": "AZT syrup"
-                  },
-                  {
-                    "concept": "b8ebbdaf-986f-4c14-a5e7-ad3d3ba2bba2",
-                    "label": "NVP syrup"
-                  },
                   {
                     "concept": "a89673f4-1350-11df-a1f1-0026b9348838",
                     "label": "3TC"
