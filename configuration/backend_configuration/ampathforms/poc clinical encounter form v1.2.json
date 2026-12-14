@@ -2337,7 +2337,7 @@
                 ]
               }
             },
-            {
+           {
               "type": "obsGroup",
               "id": "inpatientDispositionConstruct",
               "questionOptions": {
@@ -2345,7 +2345,7 @@
                 "rendering": "group"
               },
               "hide": {
-                "hideWhenExpression": "outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
               },
               "questions": [
                 {
@@ -2364,32 +2364,129 @@
                   },
                   "validators": [],
                   "hide": {
-                    "hideWhenExpression": "outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                    "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || (outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5')"
                   }
                 },
                 {
                   "id": "admitToLocation",
-                  "label": "Admit to location:",
+                  "label": "Admit to location",
                   "type": "obs",
                   "required": true,
                   "questionOptions": {
                     "rendering": "remote-select",
                     "concept": "b9cd9e47-da43-4a46-8f3c-e30ec9209cc7",
                     "datasource": {
-                      "name": "location",
+                      "name": "endpoint",
                       "config": {
+                        "endpointUrl": "https://kibana.ampath.or.ke/openmrs/etl/admission-locations",
+                        "labelKey": "display",
+                        "valueKey": "location_uuid",
                         "tag": "Admission Location"
                       }
                     }
                   },
                   "hide": {
-                    "hideWhenExpression": "outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                    "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
                   }
                 }
               ]
             },
+            {
+              "id": "admitToWard",
+              "label": "Admission ward:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9edcf4d8-e30e-467d-99c2-b0ae4065ecab",
+                "answers": [
+                  {
+                    "concept": "a0bc3144-651d-4723-992e-4557ad34f78c",
+                    "label": "Medical"
+                  },
+                  {
+                    "concept": "3650d1b1-9d9e-442e-812a-81c200595a7d",
+                    "label": "Maternity"
+                  },
+                  {
+                    "concept": "2066e785-dcd6-4342-ac8a-1b235d82b185",
+                    "label": "Surgical"
+                  },
+                  {
+                    "concept": "a8b0f634-1350-11df-a1f1-0026b9348838",
+                    "label": "OBST/ GYN"
+                  },
+                  {
+                    "concept": "7e799394-d5aa-406c-a58f-6814da7190c8",
+                    "label": "Eye"
+                  },
+                  {
+                    "concept": "c00d6b35-ed72-4540-9079-9f5ba94e4948",
+                    "label": "Nursery / Newborn"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic"
+                  },
+                  {
+                    "concept": "3b48afa0-88df-4e18-ae13-60de2035a2a9",
+                    "label": "Isolation"
+                  },
+                  {
+                    "concept": "16b42547-6bc6-4ee5-ba2f-d3212c9074d2",
+                    "label": "Amenity"
+                  },
+                  {
+                    "concept": "db35d3e3-1a81-44c8-b144-53b06c059a4e",
+                    "label": "ICU"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
+              }
+            },
+            {
+              "id": "admitCategory",
+              "label": "Admission category:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89eea66-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8affaea-1350-11df-a1f1-0026b9348838",
+                    "label": "Male"
+                  },
+                  {
+                    "concept": "a8affc16-1350-11df-a1f1-0026b9348838",
+                    "label": "Female"
+                  },
+                  {
+                    "concept": "a89ee9a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Pediatric"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5' || (admitToWard !== 'a8a0b1e4-1350-11df-a1f1-0026b9348838' && admitToWard !== 'a8a0b3d4-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Admission instructions:",
+              "type": "obs",
+              "id": "admissionInstructions",
+              "questionOptions": {
+                "concept": "492965a6-7351-44a4-acb1-62d597f8089c",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
+              }
+            },
              {
-              "label": "Transfer to mortuary/Funeral home:",
+              "label": "Transfer to mortuary/funeral home:",
               "type": "obs",
               "required": true,
               "id": "transferToMortuary",
