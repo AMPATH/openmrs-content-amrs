@@ -156,17 +156,13 @@
               "label": "Time of delivery:",
               "id": "timeDelivery",
               "required": "true",
+              "datePickerFormat": "timer",
               "questionOptions": {
                 "concept": "4bf0bdd2-4351-4f6f-bba2-581a087a955f",
-                "rendering": "datetime"
+                "rendering": "date"
               },
               "type": "obs",
-              "validators": [
-                {
-                  "type": "time"
-                }
-              ],
-              "datePickerFormat": "timer"
+              "validators": []
             },
             {
               "label": "Gestation at birth (Weeks):",
@@ -1035,12 +1031,12 @@
           ]
         },
         {
-          "label": "Baby Details",
+          "label": "Child details",
           "isExpanded": "true",
           "questions": [
             {
               "type": "obsGroup",
-              "label": "Baby details",
+              "label": "Child details",
               "id": "babyDetails",
               "questionOptions": {
                 "rendering": "repeating",
@@ -1316,15 +1312,15 @@
               },
               "questionOptions": {
                 "rendering": "checkbox",
-                "concept": "REPLACE_WITH_UUID_MOTHER_MANAGEMENT_QUESTION",
+                "concept": "d6f84a92-5c69-4d18-9b17-6345eacdb7ac",
                 "answers": [
                   {
                     "label": "Advanced Airway Management",
-                    "concept": "REPLACE_WITH_UUID_ADVANCED_AIRWAY_MANAGEMENT"
+                    "concept": "4da4ac1a-a86a-47f0-b65d-38bb85b2cc43"
                   },
                   {
                     "label": "Postpartum Care and Monitoring",
-                    "concept": "REPLACE_WITH_UUID_POSTPARTUM_CARE_AND_MONITORING"
+                    "concept": "a162b237-51a4-4652-9fe7-2ab868edccf6"
                   }
                 ]
               }
@@ -1339,23 +1335,23 @@
               },
               "questionOptions": {
                 "rendering": "checkbox",
-                "concept": "REPLACE_WITH_UUID_CHILD_MANAGEMENT_QUESTION",
+                "concept": "48aa330d-8e7b-4022-ab60-bd55e18ea277",
                 "answers": [
                   {
                     "label": "Skin-to-Skin Contact",
-                    "concept": "REPLACE_WITH_UUID_SKIN_TO_SKIN_CONTACT"
+                    "concept": "8bb313e9-ff98-4126-93e3-dd741572c309"
                   },
                   {
-                    "label": "Prophylactic Administrations",
-                    "concept": "REPLACE_WITH_UUID_PROPHYLACTIC_ADMINISTRATIONS"
+                    "label": "Prophylactic administrations",
+                    "concept": "5D7118C0-6D99-4256-AA54-9A08AFE8FEEC"
                   },
                   {
                     "label": "Delayed Cord Clamping",
-                    "concept": "REPLACE_WITH_UUID_DELAYED_CORD_CLAMPING"
+                    "concept": "07B00383-C568-4DB9-A198-CF67B3CE649C"
                   },
                   {
                     "label": "Resuscitation",
-                    "concept": "REPLACE_WITH_UUID_RESUSCITATION"
+                    "concept": "09bca4f0-5106-4134-a157-c4a02ff567cf"
                   }
                 ]
               }
