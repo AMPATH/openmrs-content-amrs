@@ -77,7 +77,7 @@
               "type": "obs",
               "id": "visitReferral",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "5a96fc07-cf1b-4704-8174-23380b104b0e",
                 "answers": [
                   {
@@ -99,7 +99,7 @@
               "type": "obs",
               "id": "referralSpecification",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "19ae2660-7b63-4b3f-99bc-9da80b00dd51",
                 "conceptMappings": [],
                 "answers": [
@@ -159,7 +159,7 @@
               "required": "true",
               "questionOptions": {
                 "concept": "e2f4ae5b-94db-458a-843a-de97928d0f85",
-                "rendering": "select",
+                "rendering": "radio",
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -225,7 +225,7 @@
               "type": "obs",
               "questionOptions": {
                 "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
-                "rendering": "select",
+                "rendering": "radio",
                 "answers": [
                   {
                     "label": "New",
@@ -317,7 +317,7 @@
               "id": "hivVisitType",
               "questionOptions": {
                 "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
-                "rendering": "select",
+                "rendering": "radio",
                 "answers": [
                   {
                     "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1",
@@ -379,7 +379,7 @@
               "label": "Is this visit a transfer in?",
               "id": "transferInVisit",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "97772927-7aa2-4c30-be98-85183e4b0efe",
                 "answers": [
                   {
@@ -429,7 +429,7 @@
               "label": "Has special needs/disability?",
               "type": "obs",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "522cca7a-235d-43d4-837e-8a118f2d9f88",
                 "answers": [
                   {
@@ -529,7 +529,7 @@
               "type": "obs",
               "required": true,
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -1255,7 +1255,7 @@
                   "id": "onsetStatus",
                   "questionOptions": {
                     "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
-                    "rendering": "select",
+                    "rendering": "radio",
                     "answers": [
                       {
                         "concept": "a89efdee-1350-11df-a1f1-0026b9348838",
@@ -1399,7 +1399,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "validators": [
                 {
@@ -1806,7 +1806,7 @@
                   "id": "transferPastArvCurrent",
                   "questionOptions": {
                     "concept": "a89ae254-1350-11df-a1f1-0026b9348838",
-                    "rendering": "select",
+                    "rendering": "radio",
                     "answers": [
                       {
                         "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -1966,7 +1966,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "type": "obs",
               "validators": [],
@@ -2772,7 +2772,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "validators": [
                 {
@@ -2804,7 +2804,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "validators": [],
               "hide": {
@@ -2960,7 +2960,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "type": "obs",
               "validators": [
@@ -3798,7 +3798,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "type": "obs",
               "validators": [
@@ -3968,7 +3968,7 @@
                     "label": "No"
                   }
                 ],
-                "rendering": "select"
+                "rendering": "radio"
               },
               "validators": [
                 {
@@ -4128,7 +4128,7 @@
               "label": "Dispense condom today?",
               "id": "disCondom",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a8b034d8-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -4155,7 +4155,7 @@
               "label": "Is the patient using contraception?",
               "id": "famPlanning",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "774961c6-232f-4332-8a9f-f5c55ebe86d0",
                 "answers": [
                   {
@@ -4178,7 +4178,7 @@
               "label": "Is the patient pregnant?",
               "id": "preg",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "6b4f1d00-0a27-41dd-a299-fb7dc730819c",
                 "answers": [
                   {
@@ -4201,7 +4201,7 @@
               "label": "Is the patient feeling sick?",
               "id": "sick",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a8a18f14-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -4271,7 +4271,7 @@
               "label": "Adherence concerns?",
               "id": "adherence",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a89d15f6-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -4294,7 +4294,7 @@
               "label": "Refer to clinician today?",
               "id": "refClinician",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a8af5356-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -4333,7 +4333,7 @@
               "label": "Medication refills picked up?",
               "id": "medPick",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a70d718f-90ad-4269-bb8a-6db51a68e628",
                 "answers": [
                   {
@@ -4587,7 +4587,7 @@
                         "label": "No"
                       }
                     ],
-                    "rendering": "select"
+                    "rendering": "radio"
                   },
                   "type": "obs",
                   "validators": [],
@@ -4605,7 +4605,7 @@
               "label": "Reason for hospitalization:",
               "id": "hospReason",
               "questionOptions": {
-                "concept": "a8a07a48-1350-11df-a1f1-0026b9348838",
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
                 "rendering": "textarea",
                 "rows": 3
               },
@@ -8300,7 +8300,7 @@
               "id": "obviousBirthDefects",
               "type": "obs",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "d6a5ae01-3d7d-4883-89e6-897c60bfec82",
                 "answers": [
                   {
@@ -8338,7 +8338,7 @@
               "label": "Congenital abnormaly in newborn::",
               "type": "obs",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a8b010e8-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -8352,7 +8352,7 @@
                 ]
               },
               "validators": [],
-              "id": "__KrJvEpIHu",
+              "id": "congenitalAbnormalyInNewborn",
               "hide": {
                 "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((age >= 15 || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"7f7ec7ad-cdd7-4ed9-bc2e-5c5bd9f065b2\" ? \"a896d2cc-1350-11df-a1f1-0026b9348838\" : ((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? 'a896f3a6-1350-11df-a1f1-0026b9348838' : 'a899b50a-1350-11df-a1f1-0026b9348838')) !== 'a896f3a6-1350-11df-a1f1-0026b9348838' || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && transferInVisit !== 'a899b35c-1350-11df-a1f1-0026b9348838')) || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
               }
@@ -8363,7 +8363,7 @@
               "type": "obs",
               "id": "footDiabeticRisk",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "95eac840-0e18-45f3-8650-08a8356bb45a",
                 "answers": [
                   {
@@ -8393,7 +8393,7 @@
               "type": "obs",
               "id": "footDiabeticExisting",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "a2b6018d-c8a1-4d1d-ada2-80c1466dc2f5",
                 "answers": [
                   {
@@ -9546,10 +9546,8 @@
               "questionOptions": {
                 "rendering": "workspace-launcher",
                 "buttonLabel": "Add imaging Order",
-                "workspaceName": "order-basket",
-                "additionalProps": {
-                  "orderTypeUuid": "ff4485a4-f071-4423-aeb2-db6efce52b83"
-                }
+                "workspaceName": "order-basket"
+                
               },
               "hide": {
                 "hideWhenExpression": "!((!(((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || (hasChronicIllness !== 'a899b35c-1350-11df-a1f1-0026b9348838')) && !isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a890a96a-1350-11df-a1f1-0026b9348838') !== -1) && (!(!(tbVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838') && (!(!isEmpty(tbVisitType) && arrayContains(['a8909cfe-1350-11df-a1f1-0026b9348838', 'a8a37d60-1350-11df-a1f1-0026b9348838'], DiSclassification)))))) && (typeOfService !== '5771e408-a5e5-402b-9f29-b76106dfc71a' && (((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || (refillVisitType === '20838ff5-7a28-4877-889c-300155627a6f')))"
