@@ -2344,9 +2344,9 @@
                 "concept": "9ceedfb7-60e4-42ce-a11e-f2dbabc82112",
                 "rendering": "group"
               },
-              "hide": {
-                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
-              },
+               "hide": {
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  },
               "questions": [
                 {
                   "id": "disposition",
@@ -2364,7 +2364,7 @@
                   },
                   "validators": [],
                   "hide": {
-                    "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || (outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5')"
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
                   }
                 },
                 {
@@ -2386,7 +2386,7 @@
                     }
                   },
                   "hide": {
-                    "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
                   }
                 }
               ]
@@ -2422,7 +2422,7 @@
                   },
                   {
                     "concept": "c00d6b35-ed72-4540-9079-9f5ba94e4948",
-                    "label": "Nursery / Newborn"
+                    "label": "Nursery / newborn"
                   },
                   {
                     "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
@@ -2443,8 +2443,8 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
-              }
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
             },
             {
               "id": "admitCategory",
@@ -2470,8 +2470,8 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5' || (admitToWard !== 'a8a0b1e4-1350-11df-a1f1-0026b9348838' && admitToWard !== 'a8a0b3d4-1350-11df-a1f1-0026b9348838')"
-              }
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
             },
             {
               "label": "Admission instructions:",
@@ -2482,8 +2482,8 @@
                 "rendering": "textarea"
               },
               "hide": {
-                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
-              }
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
             },
              {
               "label": "Transfer to mortuary/funeral home:",

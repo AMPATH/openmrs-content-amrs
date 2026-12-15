@@ -1,0 +1,45 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Fully specified name:fr,Fully specified name:es,Short name:en,Short name:fr,Short name:es,Description:en,Description:fr,Description:es,Data class,Data type,Answers,Units
+86385d8e-47f3-4c6e-9f06-17d551d9c1a4,,,CARDIAC RHYTHM,,,,,,What is the patient's cardiac rhythm?,,,Question,Coded,91092cec-9d3f-46e7-9c26-74a598a2e649;45abc291-4095-457d-b458-a362f7c82bea;514a9c55-937a-4a6f-8546-557e658d6c69;4ba79f63-9730-466e-832e-85045b1122c6;86305ee1-791d-4411-85d4-3d2a6a8b06e6,
+91092cec-9d3f-46e7-9c26-74a598a2e649,,,REGULAR,,,,,,Regular cardiac rhythm.,,,Finding,N/A,,
+45abc291-4095-457d-b458-a362f7c82bea,,,IRREGULAR,,,,,,Irregular cardiac rhythm.,,,Finding,N/A,,
+514a9c55-937a-4a6f-8546-557e658d6c69,,,REGULARLY IRREGULAR,,,,,,Cardiac rhythm with a recurring pattern of irregularity.,,,Finding,N/A,,
+4ba79f63-9730-466e-832e-85045b1122c6,,,IRREGULARLY IRREGULAR,,,,,,Cardiac rhythm with irregularity and no repeating pattern.,,,Finding,N/A,,
+86305ee1-791d-4411-85d4-3d2a6a8b06e6,,,NOT ASSESSED,,,,,,Cardiac rhythm was not assessed.,,,Finding,N/A,,
+6ae118c7-072a-4132-8364-46b081d5f533,,,MOTOR RESPONSE (M),,,,,,Glasgow Coma Scale motor response.,,,Question,Coded,6d56348f-7aee-4e62-a1a0-8965a4a7da7f;75cab364-84bb-4b1e-8f80-eeacc02a6083;59941dd1-1517-4a5c-b627-20a1f092595d;7db9f7f4-de9d-43e3-af19-0bdf0d81a0cc;ae01cc4e-40ce-419b-bc21-bf6b2f472514;a899e0ac-1350-11df-a1f1-0026b9348838,
+75468da4-0c51-4a98-a5d3-578961e83726,,,RICHMOND AGITATION-SEDATION SCALE (RASS),,,RASS SCORE,,,Richmond Agitation-Sedation Scale score.,,,Question,Coded,777cd314-955f-4269-bd69-5e122b3043d5;80f84e44-d9a6-4ea5-8344-ae37ce41afea;491756be-ade2-4163-a450-bca36548be5d;31ba9914-b9f7-4a95-a888-e56d1fd3a9dd;5815e085-c096-4f22-b0b8-4a3b39f13277;7acc728e-9501-49fa-9d30-6f20202b0291;a04ab185-a7a2-4904-9dcf-a73bc5983b4f;8e8ef97e-8378-4f08-84b5-6364f6de5a6f;54411e6b-5c1e-47a0-9eac-8ae3a608d925;408fe14a-a9b0-4453-b9af-a2c07d1e51fb,
+777cd314-955f-4269-bd69-5e122b3043d5,,,+4 COMBATIVE,,,,,,Overtly combative or violent; immediate danger to staff.,,,Finding,N/A,,
+80f84e44-d9a6-4ea5-8344-ae37ce41afea,,,+3 VERY AGITATED,,,,,,"Pulls or removes tubes or catheters, or is aggressive toward staff.",,,Finding,N/A,,
+491756be-ade2-4163-a450-bca36548be5d,,,+2 AGITATED,,,,,,Frequent non-purposeful movement or ventilator dyssynchrony.,,,Finding,N/A,,
+31ba9914-b9f7-4a95-a888-e56d1fd3a9dd,,,+1 RESTLESS,,,,,,"Anxious or apprehensive, with movements that are not aggressive or vigorous.",,,Finding,N/A,,
+5815e085-c096-4f22-b0b8-4a3b39f13277,,,0 ALERT AND CALM,,,,,,Alert and calm.,,,Finding,N/A,,
+7acc728e-9501-49fa-9d30-6f20202b0291,,,-1 DROWSY,,,,,,"Not fully alert, but has sustained awakening with eye contact to voice.",,,Finding,N/A,,
+a04ab185-a7a2-4904-9dcf-a73bc5983b4f,,,-2 LIGHT SEDATION,,,,,,Briefly awakens with eye contact to voice.,,,Finding,N/A,,
+8e8ef97e-8378-4f08-84b5-6364f6de5a6f,,,-3 MODERATE SEDATION,,,,,,"Movement or eye opening to voice, but no eye contact.",,,Finding,N/A,,
+54411e6b-5c1e-47a0-9eac-8ae3a608d925,,,-4 DEEP SEDATION,,,,,,"No response to voice, but movement or eye opening to physical stimulation.",,,Finding,N/A,,
+408fe14a-a9b0-4453-b9af-a2c07d1e51fb,,,-5 UNAROUSABLE,,,,,,No response to voice or physical stimulation.,,,Finding,N/A,,
+67543be1-a711-43e0-a343-616c854dc83f,,,URINE OUTPUT PER KG PER HOUR,,,,,,Urine output measured per kilogram of body weight per hour.,,,Question,Numeric,,mL/kg/hour
+2d7ba6de-7b82-415b-835b-ab345212f094,,,VENTILATOR MODE,,,,,,Mode of ventilation used for the patient.,,,Question,Coded,5ae094c5-058d-4df7-b745-e9b5679dd673;1d174a2f-7f36-46bb-adfb-7e832e5a510d;aa6867d8-91db-44bc-bff9-913b8c090731;cb8ae838-80a1-435c-a552-c476da4035d8;949ccbac-a2f0-43e1-9680-fd1195a01a8d,
+5ae094c5-058d-4df7-b745-e9b5679dd673,,,PRESSURE CONTROL,,,PC,,,Pressure Control ventilation mode.,,,Finding,N/A,,
+1d174a2f-7f36-46bb-adfb-7e832e5a510d,,,VOLUME CONTROL,,,VC,,,Volume Control ventilation mode.,,,Finding,N/A,,
+aa6867d8-91db-44bc-bff9-913b8c090731,,,SYNCHRONIZED INTERMITTENT MANDATORY VENTILATION,,,SIMV,,,Synchronized Intermittent Mandatory Ventilation.,,,Finding,N/A,,
+cb8ae838-80a1-435c-a552-c476da4035d8,,,PRESSURE SUPPORT,,,PS,,,Pressure Support ventilation mode.,,,Finding,N/A,,
+949ccbac-a2f0-43e1-9680-fd1195a01a8d,,,CONTINUOUS POSITIVE AIRWAY PRESSURE,,,CPA,,,Continuous Positive Airway Pressure ventilation mode.,,,Finding,N/A,,
+f8d68143-01c7-445e-9e07-5927f88a6acd,,LOINC:3150-0,FRACTION OF INSPIRED OXYGEN,,,FiO2,,,Percent of oxygen inhaled by the patient.,,,Question,Numeric,,%
+8932be30-56b1-4a9e-a1db-f36a3c7fcf4,,LOINC:20077-4,POSITIVE END-EXPIRATORY PRESSURE,,,PEEP,,,Positive end-expiratory pressure setting on the ventilator.,,,Question,Numeric,,cmH2O
+626c270c-4f08-48cb-bad2-003260302a55,,LOINC:20112-9,TIDAL VOLUME,,,VT,,,Tidal volume setting on the ventilator.,,,Question,Numeric,,mL
+17075d90-c70c-46c1-989a-f6b7b641f263,,LOINC:19834-1,RESPIRATORY RATE SETTING,,,RR SETTING,,,Set respiratory rate on the ventilator.,,,Question,Numeric,,{breaths}/min
+52bb1020-3d30-4087-9cce-5da1011ec90b,,LOINC:76531-3,PEAK AIRWAY PRESSURE,,,PIP,,,Maximum airway pressure during ventilation.,,,Question,Numeric,,cmH2O
+1c5d20c1-c7c8-47b0-892b-48d2be344fc1,,LOINC:60829-9,PLATEAU PRESSURE,,,Pplat,,,Airway plateau pressure measured during an inspiratory hold.,,,Question,Numeric,,cmH2O
+92aef28b-7fc2-4733-a743-351f0bf95541,,LOINC:79562-5,ENDOTRACHEAL TUBE DIAMETER,,,ETT SIZE,,,Diameter of the endotracheal ventilator tube.,,,Question,Numeric,,mm
+74bf38de-35af-4db2-a06c-3bc5a16ef5c7,,LOINC:33444-1,ENDOTRACHEAL TUBE DEPTH,,,ETT DEPTH,,,Insertion depth of the endotracheal ventilator tube from the specified landmark.,,,Question,Numeric,,cm
+a361ea43-6c67-4be3-ae06-5037fa0f8792,,,BREATHING SUPPORT STATUS,,,,,,Current level of respiratory support.,,,Question,Coded,a899e0ac-1350-11df-a1f1-0026b9348838;84f7607c-2918-414f-b19f-5e6c014ebad3;ccbdf41f-8571-4aa6-8c65-4b36cba95a9e;919e1386-b470-4a71-a726-a0d05ef6fc14,
+84f7607c-2918-414f-b19f-5e6c014ebad3,,,CPAP OR HIGH-FLOW,,,,,,Receiving CPAP or high-flow oxygen support.,,,Finding,N/A,,
+ccbdf41f-8571-4aa6-8c65-4b36cba95a9e,,,NON-INVASIVE,,,,,,Receiving non-invasive respiratory support.,,,Finding,N/A,,
+919e1386-b470-4a71-a726-a0d05ef6fc14,,,INVASIVE,,,,,,Receiving invasive respiratory support.,,,Finding,N/A,,
+efa32b7c-2a61-44d1-9952-7b3a78f82a19,,LOINC:50984-4,P/F RATIO,,,P/F,,,Calculated as arterial PaO2 (mmHg) divided by FiO2 expressed as a fraction (FiO2 percentage / 100).,,,Question,Numeric,,mmHg
+7c77f880-6440-4a42-a390-2ee9a9d75463,,,TIDAL VOLUME PER KG,,,VT/kg,,,Calculated as tidal volume (mL) divided by patient body weight (kg).,,,Question,Numeric,,mL/kg
+47f38bcd-6c43-4d4c-925c-5d7ef0d89260,,,INTRAVENOUS FLUID INTAKE,,,IV FLUID INTAKE,,,Volume of intravenous fluids administered during the recorded period.,,,Question,Numeric,,mL
+063bb272-146a-4305-b87c-07fd3459bda1,,,ENTERAL FEEDING VOLUME,,,ENTERAL FEED VOLUME,,,Volume of enteral feeding administered during the recorded period.,,,Question,Numeric,,mL
+c8081661-00f3-47b0-ac45-65d64a2fb047,,,INFUSIONS AND DRUGS IN,,,INFUSIONS AND DRUGS IN,,,Volume of infusions and drugs administered during the recorded period.,,,Question,Numeric,,mL
+3aa86cc6-21ea-417d-9502-b4a08a3220d2,,,BLOOD PRODUCTS IN,,,BLOOD PRODUCTS IN,,,Volume of blood products administered during the recorded period.,,,Question,Numeric,,mL
+9dcedd0f-c3f7-4c2a-8e90-1ce21b11b69c,,,STOOL OR VOMIT OUT,,,STOOL OR VOMIT OUT,,,Volume of stool or vomitus output recorded during the period.,,,Question,Numeric,,mL

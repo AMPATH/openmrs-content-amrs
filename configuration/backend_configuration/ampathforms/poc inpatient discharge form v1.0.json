@@ -63,6 +63,7 @@
           "questions": [
             {
               "label": "Date of admission:",
+              "required": "true",
               "id": "dateAdmission",
               "questionOptions": {
                 "concept": "a8a01652-1350-11df-a1f1-0026b9348838",
@@ -83,6 +84,7 @@
             },
             {
               "label": "Date of discharge:",
+              "required": "true",
               "type": "obs",
               "id": "dischargeDate",
               "questionOptions": {
@@ -198,6 +200,7 @@
           "questions": [
             {
               "label": "Clinical summary:",
+              "required": "true",
               "type": "obs",
               "id": "clinicalNotes",
               "questionOptions": {
@@ -214,6 +217,7 @@
           "questions": [
             {
               "label": "Investigation results received:",
+              "required": "true",
               "type": "obs",
               "id": "investigationResultsReceived",
               "historicalExpression": "visit.encounters && visit.encounters.length ? api.getPreviousEncounter(patient.id, '4e346fd8-d326-4399-aa4f-a0c0b489f029').then(addendum => addendum && visit.encounters.some(encounter => encounter.uuid === addendum.uuid) ? addendum.obs.find(obs => !obs.voided && obs.concept.uuid === '7b64016c-ae2d-4ec1-bdc1-e920b0e94b9d') : null) : null",
@@ -231,6 +235,7 @@
           "questions": [
             {
               "label": "Condition at discharge:",
+              
               "type": "obs",
               "id": "conditionAtDischarge",
               "questionOptions": {
