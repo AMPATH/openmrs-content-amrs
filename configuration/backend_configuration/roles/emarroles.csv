@@ -1,0 +1,6 @@
+Uuid,Role name,Description,Inherited roles,Privileges,_order:1500
+f5b657b6-9a18-4d92-b302-d00ded07cdf8,eMAR: Nurse,Nurse: records; ad hoc with an order from a clinician; corrects and countersigns. Meant to be inherited by the institution's roles,,eMAR: View;eMAR: Record;eMAR: Record Ad Hoc;eMAR: Correct;eMAR: Countersign,
+e835152c-f1f2-4650-898f-e1af94e747de,eMAR: Supervised Recorder,"Nursing technician, intern or student: their records stay pending countersignature",,eMAR: View;eMAR: Record With Countersignature,
+f3abb833-53b8-4945-96c0-8f1386019cad,eMAR: Physician,Physician: records; ad hoc; corrects; countersigns and regularizes verbal orders,,eMAR: View;eMAR: Record;eMAR: Record Ad Hoc;eMAR: Correct;eMAR: Countersign;eMAR: Regularize,
+c0f7f412-b1ea-49d0-a4ed-b16eb80ff478,eMAR: Pharmacovigilance Officer,Facility pharmacovigilance officer: worklist of suspected adverse drug reactions,,eMAR: View;eMAR: Manage Pharmacovigilance,
+0e72ace3-9028-45c3-b681-1966839499fc,eMAR: Restricted Medications Viewer,Care team for restricted treatments (e.g. HIV; mental health): sees the name of restricted medications,,eMAR: View Restricted Medications,

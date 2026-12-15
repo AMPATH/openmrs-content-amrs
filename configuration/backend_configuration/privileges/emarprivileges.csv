@@ -1,0 +1,10 @@
+Uuid,Privilege name,Description,_order:500
+1c113be6-24e4-427b-b81c-a549038b36d0,eMAR: View,Read medication administrations (FHIR MedicationAdministration and /emar),
+7bf6eba0-9a69-4763-bb44-4dc7263045be,eMAR: Record,Record administrations as an independent professional (no countersignature),
+95bc3057-4dd9-4810-a7ca-6026116dad18,eMAR: Record With Countersignature,"Record administrations that stay pending countersignature (technician, intern, student)",
+a44f94f2-28b3-4db0-89d5-21a23708795b,eMAR: Record Ad Hoc,Record without a prior order (verbal or emergency order),
+56dac3b0-b6fa-436d-ad4a-a695619b23cb,eMAR: Correct,Correct a record (new version with a reason),
+91aef110-df92-4ba8-a283-aad959e2361d,eMAR: Countersign,Countersign pending records,
+90c2dada-577f-49b8-af87-14a71ce2c669,eMAR: Regularize,Link the order that regularizes an ad hoc record,
+17503497-fee5-460a-b937-1ac6fe8d589c,eMAR: Manage Pharmacovigilance,View suspected adverse drug reactions and mark them as notified,
+aabe398a-4917-4389-b1f5-61f5e6ae65bb,eMAR: View Restricted Medications,View the name of medications with reinforced confidentiality (e.g. HIV; mental health),
