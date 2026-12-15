@@ -542,25 +542,14 @@
               "validators": []
             },
             {
-              "label": "Given Vitamin K",
+              "label": "Given Vitamin K:",
               "type": "obs",
               "required": true,
               "id": "givenVitamink",
               "questionOptions": {
                 "rendering": "radio",
                 "concept": "bb4d5cd5-0380-4252-8f3a-378e1acb416d",
-                "conceptMappings": [
-                  {
-                    "relationship": "SAME-AS",
-                    "type": "CIEL",
-                    "value": "166665"
-                  },
-                  {
-                    "relationship": "NARROWER-THAN",
-                    "type": "SNOMED CT",
-                    "value": "182991002"
-                  }
-                ],
+               
                 "answers": [
                   {
                     "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
@@ -575,7 +564,7 @@
               "validators": []
             },
             {
-              "label": "Given eye prophylaxis",
+              "label": "Given eye prophylaxis:",
               "type": "obs",
               "required": true,
               "id": "givenEyeProphylaxis",

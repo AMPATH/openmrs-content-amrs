@@ -1249,7 +1249,7 @@
                     "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
                   },
                   {
-                    "concept": "fa95702f-43d4-4aec-a7f6-9f7e23dace8d",
+                    "concept": "9d500d21-e54e-4277-8d87-72eb82281110",
                     "label": "Cachexia",
                     "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
                   },
@@ -1919,7 +1919,7 @@
               "type": "obsGroup",
               "questionOptions": {
                 "rendering": "repeating",
-                "concept": "a8a072c8-1350-11df-a1f1-0026b9348838"
+                "concept": "1a38715f-4b57-436e-99dd-b3c922654646"
               },
               "id": "ClientADvReactions",
               "hide": {
@@ -2098,7 +2098,7 @@
                   "type": "obs",
                   "id": "rEAction",
                   "questionOptions": {
-                    "concept": "a8a16dcc-1350-11df-a1f1-0026b9348838",
+                    "concept": "c2ecd5f7-4b47-47ae-b706-3dc5ed98b4db",
                     "rendering": "select",
                     "answers": [
                       {

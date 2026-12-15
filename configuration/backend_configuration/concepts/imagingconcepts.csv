@@ -1,2 +1,9 @@
 Uuid,Void/Retire,Same as mappings,Fully specified name:en,Fully specified name:fr,Fully specified name:es,Short name:en,Short name:fr,Short name:es,Description:en,Description:fr,Description:es,Data class,Data type,Answers,Units
 708de0a1-56cc-46f3-943f-fdbb70d64291,,,COMPUTED TOMOGRAPHY PULMONARY ANGIOGRAPHY,,,CTPA,,,"A contrast-enhanced computed tomography imaging procedure used to visualize the pulmonary arteries, commonly performed to detect or exclude pulmonary embolism.",,,Radiology/Imaging Procedure,Coded,a899e7b4-1350-11df-a1f1-0026b9348838;a899e890-1350-11df-a1f1-0026b9348838,
+c4b1f744-3067-4cca-9f3a-865762314ae1,,"ICHI:MMP.BA.BA
+","XRAY OF KNEE, NOS",,,XRAY OF PATELLA,,,"X-ray of knee, not otherwise specified",,,Radiology/Imaging Procedure,Coded,a899e7b4-1350-11df-a1f1-0026b9348838;a899e890-1350-11df-a1f1-0026b9348838,
+425cd4db-eaf1-413c-970d-a02e96261fda,,"ICHI:MMJ.BA.BH
+","MAGNETIC RESONANCE IMAGING OF KNEE JOINT, NOT ELSEWHERE CLASSIFIED",,,"MRI, NEC",,,"Magnetic resonance imaging of knee joint, not elsewhere classified",,,Radiology/Imaging Procedure,Coded,a899e7b4-1350-11df-a1f1-0026b9348838;a899e890-1350-11df-a1f1-0026b9348838,
+5beadc72-db90-46ad-b381-53e962e6cc6d,,"ICHI:PAB.BA.BJ
+
+",ULTRASOUND OF HEAD OR NECK,,,,,,Ultrasound of head or neck,,,Radiology/Imaging Procedure,Coded,a899e7b4-1350-11df-a1f1-0026b9348838;a899e890-1350-11df-a1f1-0026b9348838,

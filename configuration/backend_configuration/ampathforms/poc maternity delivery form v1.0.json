@@ -2,7 +2,7 @@
   "name": "POC Maternity Delivery Form v1.0",
   "description": "POC MOH 333 Maternity Register v1.0- CS delivery.",
   "version": "1.0",
-  "published": false,
+  "published": true,
   "uuid": "",
   "retired": false,
   "encounter": "LABORANDDELIVERY",
