@@ -1,0 +1,81 @@
+<config>
+  <!-- eMAR parameters (all optional: without these rows the module uses the same defaults).
+       Copy to the distribution only to change a value. -->
+  <globalProperties>
+    <globalProperty>
+      <property>emar.lateEntryWindowMinutes</property>
+      <value>30</value>
+      <description>Minutes after the administration time after which an entry is late and requires a reason. 0 = no control</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.regularizationDeadlineHours</property>
+      <value>24</value>
+      <description>Deadline to regularize an ad hoc administration with an order (institutional policy)</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.requireActiveVisit</property>
+      <value>true</value>
+      <description>Reject records when the patient has no active visit (EMAR_NO_ACTIVE_VISIT)</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.restrictedMedicationConcepts</property>
+      <value>5c1bac4d-4152-4000-8000-000000000170</value>
+      <description>Comma-separated UUIDs of drug concepts or sets with reinforced confidentiality; their names are masked without «eMAR: View Restricted Medications»</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.requiredProviderAttributeTypes</property>
+      <value></value>
+      <description>Comma-separated UUIDs of provider attribute types required to record with «eMAR: Record» without countersignature (e.g. professional registration). Empty = no control</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.adrSevereReportingDeadlineHours</property>
+      <value>24</value>
+      <description>Hours the health professional has to report a severe suspected adverse drug reaction to the pharmacovigilance officer</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.adrNonSevereReportingDeadlineHours</property>
+      <value>72</value>
+      <description>Hours the health professional has to report a mild or moderate suspected adverse drug reaction to the pharmacovigilance officer</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.route</property>
+      <value>90083bee-9859-4364-a81f-4aad6f3634fb</value>
+      <description>UUID override for the route of administration concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.doseUnit</property>
+      <value>c15c9fc3-8d20-4b39-a203-f8be1740d8f7</value>
+      <description>UUID override for the dose unit concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.adrSeverity</property>
+      <value>6c1b293c-4d8c-470f-9991-93cdde1274ff</value>
+      <description>UUID override for the reaction severity concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.adrMild</property>
+      <value>a89efccc-1350-11df-a1f1-0026b9348838</value>
+      <description>UUID override for the mild ADR severity concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.adrModerate</property>
+      <value>a89efdee-1350-11df-a1f1-0026b9348838</value>
+      <description>UUID override for the moderate ADR severity concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.adrSevere</property>
+      <value>a89eff1a-1350-11df-a1f1-0026b9348838</value>
+      <description>UUID override for the severe ADR severity concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.suspectedAdr</property>
+      <value>1a38715f-4b57-436e-99dd-b3c922654646</value>
+      <description>UUID override for the suspected adverse drug reaction concept</description>
+    </globalProperty>
+    <globalProperty>
+      <property>emar.uuid.ordererRole</property>
+      <value>a89d1c68-1350-11df-a1f1-0026b9348838</value>
+      <description>UUID override for the ordering clinician encounter role</description>
+    </globalProperty>
+  </globalProperties>
+</config>
