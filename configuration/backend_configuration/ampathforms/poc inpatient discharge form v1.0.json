@@ -160,6 +160,17 @@
               }
             },
             {
+              "label": "Length of stay:",
+              "required": "true",
+              "type": "obs",
+              "id": "lengthOfStay",
+              "questionOptions": {
+                "concept": "0d1435f6-ddbd-49b0-a95a-4edf334a75e3",
+                "rendering": "number"
+                
+              }
+            },
+            {
               "label": "Primary diagnosis:",
               "required": "true",
               "id": "FinAlDiagnosis",
@@ -191,6 +202,17 @@
                   }
                 }
               }
+            },
+            {
+              "label": "Complications:",
+              "required": "true",
+              "type": "obs",
+              "id": "complications",
+              "questionOptions": {
+                "concept": "",
+                "rendering": "textarea",
+                "rows": "5"
+              }
             }
           ]
         },
@@ -199,12 +221,29 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Clinical summary:",
+              "label": "Clinical History and Presentation:",
               "required": "true",
               "type": "obs",
               "id": "clinicalNotes",
               "questionOptions": {
                 "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c",
+                "rendering": "textarea",
+                "rows": "10"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Examination Findings",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Examination findings:",
+              "required": "true",
+              "type": "obs",
+              "id": "examinationFindings",
+              "questionOptions": {
+                "concept": "ff10f84d-39ad-40ca-8819-e24a84c45488",
                 "rendering": "textarea",
                 "rows": "10"
               }
