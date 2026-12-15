@@ -1,5 +1,5 @@
 Uuid,Void/Retire,Same as mappings,Fully specified name:en,Fully specified name:fr,Fully specified name:es,Short name:en,Short name:fr,Short name:es,Description:en,Description:fr,Description:es,Data class,Data type,Answers,Units
-86385d8e-47f3-4c6e-9f06-17d551d9c1a4,,,CARDIAC RHYTHM,,,,,,What is the patient's cardiac rhythm?,,,Question,Coded,91092cec-9d3f-46e7-9c26-74a598a2e649;45abc291-4095-457d-b458-a362f7c82bea;514a9c55-937a-4a6f-8546-557e658d6c69;4ba79f63-9730-466e-832e-85045b1122c6;86305ee1-791d-4411-85d4-3d2a6a8b06e6,
+f637256e-b18f-4a8d-b693-9fbb9f80f0d9,,,CARDIAC RHYTHM,,,,,,What is the patient's cardiac rhythm?,,,Question,Coded,91092cec-9d3f-46e7-9c26-74a598a2e649;45abc291-4095-457d-b458-a362f7c82bea;514a9c55-937a-4a6f-8546-557e658d6c69;4ba79f63-9730-466e-832e-85045b1122c6;86305ee1-791d-4411-85d4-3d2a6a8b06e6,
 91092cec-9d3f-46e7-9c26-74a598a2e649,,,REGULAR,,,,,,Regular cardiac rhythm.,,,Finding,N/A,,
 45abc291-4095-457d-b458-a362f7c82bea,,,IRREGULAR,,,,,,Irregular cardiac rhythm.,,,Finding,N/A,,
 514a9c55-937a-4a6f-8546-557e658d6c69,,,REGULARLY IRREGULAR,,,,,,Cardiac rhythm with a recurring pattern of irregularity.,,,Finding,N/A,,
@@ -17,7 +17,7 @@ a04ab185-a7a2-4904-9dcf-a73bc5983b4f,,,-2 LIGHT SEDATION,,,,,,Briefly awakens wi
 54411e6b-5c1e-47a0-9eac-8ae3a608d925,,,-4 DEEP SEDATION,,,,,,"No response to voice, but movement or eye opening to physical stimulation.",,,Finding,N/A,,
 408fe14a-a9b0-4453-b9af-a2c07d1e51fb,,,-5 UNAROUSABLE,,,,,,No response to voice or physical stimulation.,,,Finding,N/A,,
 67543be1-a711-43e0-a343-616c854dc83f,,,URINE OUTPUT PER KG PER HOUR,,,,,,Urine output measured per kilogram of body weight per hour.,,,Question,Numeric,,mL/kg/hour
-2d7ba6de-7b82-415b-835b-ab345212f094,,,VENTILATOR MODE,,,,,,Mode of ventilation used for the patient.,,,Question,Coded,5ae094c5-058d-4df7-b745-e9b5679dd673;1d174a2f-7f36-46bb-adfb-7e832e5a510d;aa6867d8-91db-44bc-bff9-913b8c090731;cb8ae838-80a1-435c-a552-c476da4035d8;949ccbac-a2f0-43e1-9680-fd1195a01a8d,
+566abfcf-2a16-4a33-8ed4-5eee3dfebee9,,,VENTILATOR MODE,,,,,,Mode of ventilation used for the patient.,,,Question,Coded,5ae094c5-058d-4df7-b745-e9b5679dd673;1d174a2f-7f36-46bb-adfb-7e832e5a510d;aa6867d8-91db-44bc-bff9-913b8c090731;cb8ae838-80a1-435c-a552-c476da4035d8;949ccbac-a2f0-43e1-9680-fd1195a01a8d,
 5ae094c5-058d-4df7-b745-e9b5679dd673,,,PRESSURE CONTROL,,,PC,,,Pressure Control ventilation mode.,,,Finding,N/A,,
 1d174a2f-7f36-46bb-adfb-7e832e5a510d,,,VOLUME CONTROL,,,VC,,,Volume Control ventilation mode.,,,Finding,N/A,,
 aa6867d8-91db-44bc-bff9-913b8c090731,,,SYNCHRONIZED INTERMITTENT MANDATORY VENTILATION,,,SIMV,,,Synchronized Intermittent Mandatory Ventilation.,,,Finding,N/A,,

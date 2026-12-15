@@ -86,7 +86,6 @@
                     "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
                     "label": "Referred from CHU"
                   }
-                  
                 ]
               },
               "hide": {
@@ -283,7 +282,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "isEmpty(breastScreeningMode) || !arrayAnyContains(['9e2171e2-e4fa-43b9-bc98-380babcc0635','c254c2d2-81e1-4507-b69b-cf0713942f2d'],breastScreeningMode)"
+                "hideWhenExpression": "isEmpty(breastScreeningMode) || !arrayContainsAny(['9e2171e2-e4fa-43b9-bc98-380babcc0635','c254c2d2-81e1-4507-b69b-cf0713942f2d'],breastScreeningMode)"
               }
             }
           ]
@@ -744,7 +743,7 @@
                 "rendering": "select",
                 "concept": "d18e7749-8815-4952-80f6-746d4de4aba1",
                 "answers": [
-                   {
+                  {
                     "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
                     "label": "None"
                   },
@@ -847,7 +846,7 @@
                   "required": "true",
                   "questionOptions": {
                     "concept": "c9e077f0-7a61-447a-937a-c96de21a7894",
-                    "rendering": "multiCheckbox",
+                    "rendering": "checkbox",
                     "answers": [
                       {
                         "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
@@ -1132,25 +1131,31 @@
         },
         {
           "label": "Referred to:",
-          "type": "obs",
-          "id": "referralTo",
-          "questionOptions": {
-            "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
-            "rendering": "radio",
-            "answers": [
-              {
-                "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
-                "label": "Other health facility"
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obs",
+              "id": "referralTo",
+              "questionOptions": {
+                "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "Other health facility"
+                  },
+                  {
+                    "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+                    "label": "Community health unit (CHU)"
+                  }
+                ]
               },
-              {
-                "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
-                "label": "Community health unit (CHU)"
-              }
-            ]
-          },
-          "hide": {
-            "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
-          }
+              "hide": {
+                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              },
+              "label": "Referred to:"
+            }
+          ]
         },
         {
           "label": "Next Appointment",
