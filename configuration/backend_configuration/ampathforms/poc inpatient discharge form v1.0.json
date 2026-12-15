@@ -209,7 +209,7 @@
               "type": "obs",
               "id": "complications",
               "questionOptions": {
-                "concept": "",
+                "concept": "af601b06-f7ee-4b15-8fc8-d95a15bde6df",
                 "rendering": "textarea",
                 "rows": "5"
               }
@@ -221,7 +221,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Clinical History and Presentation:",
+              "label": "Clinical history and presentation:",
               "required": "true",
               "type": "obs",
               "id": "clinicalNotes",
@@ -268,13 +268,24 @@
             }
           ]
         },
+
         {
-          "label": "Patient Outcome",
+          "label": "Patient Management and Outcome",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Condition at discharge:",
-              
+              "label": "Course of management during hospitalization:",
+              "type": "obs",
+              "id": "courseOfManagement",
+              "questionOptions": {
+                "concept": "7c4ca0f6-cc80-4e28-8e60-6e0fda1e5545",
+                "rendering": "textarea",
+                "rows": 10
+              }
+            },
+           
+            {
+              "label": "Clinical condition at discharge:",
               "type": "obs",
               "id": "conditionAtDischarge",
               "questionOptions": {
@@ -284,7 +295,7 @@
               }
             },
             {
-              "label": "Patient outcome status:",
+              "label": "Discharge outcome:",
               "type": "obs",
               "required": true,
               "id": "dischargeStatus",
@@ -372,7 +383,7 @@
               }
             },
             {
-              "label": "Name of Facility:",
+              "label": "Name of facility:",
               "type": "encounterLocation",
               "required": "true",
               "questionOptions": {
@@ -422,27 +433,12 @@
               "hide": {
                 "hideWhenExpression": "isEmpty(dischargeStatus) || dischargeStatus !== '9e5ddce7-ba78-47ef-a72f-007f5aa819b2'"
               }
-            },
-            {
-              "label": "Doctor:",
-              "id": "doctor",
-              "type": "obs",
-              "questionOptions": {
-                "concept": "a8a8c96e-1350-11df-a1f1-0026b9348838",
-                "rendering": "remote-select",
-                "datasource": {
-                  "name": "endpoint",
-                  "config": {
-                    "endpointUrl": "https://kibana.ampath.or.ke/openmrs/etl/providers/licensed",
-                    "labelKey": "display",
-                    "valueKey": "provider_national_id"
-                  }
-                }
-              }
             }
+            
+            
           ]
         },
-        {
+         {
           "label": "Discharge Medications and Follow-up",
           "isExpanded": "true",
           "questions": [
@@ -459,10 +455,22 @@
               }
             },
             {
-              "label": "Follow-up plan:",
+              "label": "Discharge instructions and patient education:",
               "type": "obs",
               "required": false,
               "id": "dischargeInstructions",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "e0829546-d5ae-4d79-814a-06a2d38eaf12",
+                "rows": "5"
+              },
+              "validators": []
+            },
+            {
+              "label": "Purpose of follow-up:",
+              "type": "obs",
+              "required": false,
+              "id": "followUpPlan",
               "questionOptions": {
                 "rendering": "textarea",
                 "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
@@ -470,20 +478,9 @@
               },
               "validators": []
             },
+            
             {
-              "label": "Discharged through:",
-              "type": "obs",
-              "required": false,
-              "id": "dischargeThrough",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
-                "rows": "5"
-              },
-              "validators": []
-            },
-            {
-              "label": "Follow up appointment",
+              "label": "Follow up appointment:",
               "required": false,
               "id": "appointmentWorkspaceLauncher",
               "questionOptions": {
@@ -495,6 +492,7 @@
                 "hideWhenExpression": "isEmpty(dischargeStatus) || dischargeStatus !=='cc5128d7-826d-4489-86e3-a3a81b69ec36' && dischargeStatus !=='9e5ddce7-ba78-47ef-a72f-007f5aa819b2'"
               }
             },
+
             {
               "label": "Return to clinic date:",
               "type": "obs",
@@ -517,9 +515,27 @@
               "hide": {
                 "hideWhenExpression": "dischargeStatus === 'a89335d6-1350-11df-a1f1-0026b9348838'"
               }
+            },
+            {
+              "label": "Doctor:",
+              "id": "doctor",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a8c96e-1350-11df-a1f1-0026b9348838",
+                "rendering": "remote-select",
+                "datasource": {
+                  "name": "endpoint",
+                  "config": {
+                    "endpointUrl": "https://kibana.ampath.or.ke/openmrs/etl/providers/licensed",
+                    "labelKey": "display",
+                    "valueKey": "provider_national_id"
+                  }
+                }
+              }
             }
           ]
         }
+       
       ]
     }
   ]
