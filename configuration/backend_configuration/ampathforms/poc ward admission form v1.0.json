@@ -43,7 +43,7 @@
                     "datasource": {
                       "name": "endpoint",
                       "config": {
-                        "endpointUrl": "https://kibana.ampath.or.ke/openmrs/etl/admission-locations",
+                        "endpointUrl": "/openmrs/etl/admission-locations",
                         "labelKey": "display",
                         "valueKey": "location_uuid",
                         "tag": "Admission Location"
