@@ -221,7 +221,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Mother's Name",
+              "label": "Mother's name:",
               "type": "obs",
               "required": true,
               "id": "mothersName",
@@ -233,7 +233,7 @@
               "validators": []
             },
             {
-              "label": "Age",
+              "label": "Age:",
               "type": "obs",
               "required": true,
               "id": "age",
@@ -247,7 +247,7 @@
               "validators": []
             },
             {
-              "label": "Residence Sub-location",
+              "label": "Residence sub-location:",
               "type": "obs",
               "required": true,
               "id": "residenceSublocation",
@@ -259,7 +259,7 @@
               "validators": []
             },
             {
-              "label": "Parity Term",
+              "label": "Parity term:",
               "type": "obs",
               "id": "parityTerm",
               "required": "true",
@@ -271,7 +271,7 @@
               }
             },
             {
-              "label": "Parity Abortion",
+              "label": "Parity abortion:",
               "type": "obs",
               "id": "parityAbortion",
               "required": "true",
@@ -295,7 +295,7 @@
               }
             },
             {
-              "label": "HIV Status",
+              "label": "HIV status:",
               "type": "obs",
               "required": true,
               "id": "hivStatus",
@@ -320,7 +320,7 @@
               "validators": []
             },
             {
-              "label": "If HIV positive(ON ARVs)",
+              "label": "If HIV positive(On ARVs):",
               "type": "obs",
               "required": true,
               "id": "hivPositiveArvs",
@@ -354,42 +354,42 @@
                 "answers": [
                   {
                     "concept": "a896ea6e-1350-11df-a1f1-0026b9348838",
-                    "label": "A NEGATIVE"
+                    "label": "A Negative"
                   },
                   {
                     "concept": "a896e8c0-1350-11df-a1f1-0026b9348838",
-                    "label": "A POSITIVE"
+                    "label": "A Positive"
                   },
                   {
                     "concept": "a89b48de-1350-11df-a1f1-0026b9348838",
-                    "label": "AB NEGATIVE"
+                    "label": "AB Negative"
                   },
                   {
                     "concept": "a89b47a8-1350-11df-a1f1-0026b9348838",
-                    "label": "AB POSITIVE"
+                    "label": "AB Positive"
                   },
                   {
                     "concept": "a896edca-1350-11df-a1f1-0026b9348838",
-                    "label": "B NEGATIVE"
+                    "label": "B Negative"
                   },
                   {
                     "concept": "a896ec1c-1350-11df-a1f1-0026b9348838",
-                    "label": "B POSITIVE"
+                    "label": "B Positive"
                   },
                   {
                     "concept": "a896f1f8-1350-11df-a1f1-0026b9348838",
-                    "label": "O NEGATIVE"
+                    "label": "O Negative"
                   },
                   {
                     "concept": "a896f04a-1350-11df-a1f1-0026b9348838",
-                    "label": "O POSITIVE"
+                    "label": "O Positive"
                   }
                 ]
               },
               "validators": []
             },
             {
-              "label": "Diabetes",
+              "label": "Diabetes:",
               "type": "obs",
               "required": true,
               "id": "diabetes",
@@ -414,7 +414,7 @@
               "validators": []
             },
             {
-              "label": "Fever",
+              "label": "Fever:",
               "type": "obs",
               "required": true,
               "id": "fever",
@@ -542,7 +542,7 @@
               "validators": []
             },
             {
-              "label": "Given Vitamin K:",
+              "label": "Given vitamin K:",
               "type": "obs",
               "required": true,
               "id": "givenVitamink",
@@ -685,7 +685,7 @@
               "validators": []
             },
             {
-              "label": "Diarrhea duration",
+              "label": "Diarrhea duration:",
               "type": "obs",
               "required": true,
               "id": "diarrheaDuration",
@@ -790,33 +790,22 @@
               "validators": []
             },
             {
-              "label": "Type of convulsions",
+              "label": "Type of convulsions:",
               "type": "obs",
               "required": true,
               "id": "typeOfConvulsions",
               "questionOptions": {
                 "rendering": "select",
                 "concept": "b9655bbd-a94f-41a6-a5c6-4ea9ed83e840",
-                "conceptMappings": [
-                  {
-                    "relationship": "NARROWER-THAN",
-                    "type": "SNOMED NP",
-                    "value": "91175000"
-                  },
-                  {
-                    "relationship": "SAME-AS",
-                    "type": "CIEL",
-                    "value": "161249"
-                  }
-                ],
+                
                 "answers": [
                   {
                     "concept": "25F858BD-A295-4AD0-9700-E7A9599B09FD",
-                    "label": "Absence Seizure"
+                    "label": "Absence seizure"
                   },
                   {
                     "concept": "986bda94-f78f-4b24-9907-2b7d7c4571ce",
-                    "label": "Absence Seizure with Atonic Components"
+                    "label": "Absence seizure with atonic components"
                   },
                   {
                     "concept": "C6EC84F2-E451-4919-97ED-DE930325B33",
@@ -844,7 +833,7 @@
                   },
                   {
                     "concept": "E076F16E-C624-446B-B79D-A0F0E8AF6217",
-                    "label": "Atonic Seizure"
+                    "label": "Atonic seizure"
                   },
                   {
                     "concept": "652D0CD9-AF5F-490B-BD45-D2A72F54ED2D",
@@ -856,11 +845,11 @@
                   },
                   {
                     "concept": "a8e36978-ef40-4b9e-ba42-c56cc3777c94",
-                    "label": "Atypical Absence Seizures"
+                    "label": "Atypical absence seizures"
                   },
                   {
                     "concept": "9eb3fed8-66aa-44b8-b9db-3a12fbfefdac",
-                    "label": "Auditory Seizure"
+                    "label": "Auditory seizure"
                   },
                   {
                     "concept": "20D47647-FDD5-4649-9170-BAB6346AD42F",
@@ -868,7 +857,7 @@
                   },
                   {
                     "concept": "693A060B-7028-4EF8-BCAD-D67D7E680F8E",
-                    "label": "Clonic Seizure"
+                    "label": "Clonic seizure"
                   },
                   {
                     "concept": "a8935f0c-1350-11df-a1f1-0026b9348838",
@@ -884,11 +873,11 @@
                   },
                   {
                     "concept": "D14C618C-F73A-454D-AA51-AE74377598DF",
-                    "label": "Complex Partial Seizure Evolving to Generalised Seizure"
+                    "label": "Complex partial seizure evolving to generalised seizure"
                   },
                   {
                     "concept": "933129ba-3571-410e-b813-4d0db3d21dd5",
-                    "label": "Complex Partial Seizures with Consciousness Impaired"
+                    "label": "Complex partial seizures with consciousness impaired"
                   },
                   {
                     "concept": "e469c0b8-3198-430c-90b1-8609bf8296ad",
@@ -900,27 +889,27 @@
                   },
                   {
                     "concept": "4df93a2a-f1ff-41f0-82ef-cfddec72bcd0",
-                    "label": "Epileptic Vertigo"
+                    "label": "Epileptic vertigo"
                   },
                   {
                     "concept": "22b2bfee-6aea-4ea9-9d72-3fbb945261be",
-                    "label": "Focal Motor Seizure"
+                    "label": "Focal motor seizure"
                   },
                   {
                     "concept": "e30885fa-863e-411b-9fab-39da78905d2b",
-                    "label": "Generalized Seizure"
+                    "label": "Generalized seizure"
                   },
                   {
                     "concept": "5d496e0c-d876-4cf7-94d4-de9ebca54d81",
-                    "label": "Gustatory Seizure"
+                    "label": "Gustatory seizure"
                   },
                   {
                     "concept": "342abb18-3273-4767-92cf-e67a0ca13774",
-                    "label": "Myoclonic Seizures"
+                    "label": "Myoclonic seizures"
                   },
                   {
                     "concept": "2ffd3c47-f3cd-4cea-b18d-16638f34a219",
-                    "label": "Olfactory Seizure"
+                    "label": "Olfactory seizure"
                   },
                   {
                     "concept": "1b22b0d2-6c88-4037-aab6-8343d02e928f",
