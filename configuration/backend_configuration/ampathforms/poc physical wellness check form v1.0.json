@@ -10,11 +10,11 @@
   "encounter": "PHYSICALCHECK",
   "pages": [
     {
-      "label": "Visit and history",
+      "label": "Visit details",
       "sections": [
         {
           "label": "Visit details",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Date:",
@@ -27,7 +27,7 @@
               }
             },
             {
-              "label": "Provider",
+              "label": "Provider:",
               "type": "encounterProvider",
               "id": "encProvider",
               "required": true,
@@ -56,14 +56,15 @@
               }
             }
           ]
-        },
-        {
+        }
+      ]
+    },
+    {
       "label": "Patient History",
       "sections": [
-        
         {
           "label": "Past Medical & Surgical history",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Past medical/Surgical history:",
@@ -80,12 +81,12 @@
         },
         {
           "label": "Family Social history",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Family and social history:",
               "type": "obs",
-              "required": "false",
+              "required": false,
               "id": "peopleinprison",
               "questionOptions": {
                 "rendering": "textarea",
@@ -112,7 +113,7 @@
                   },
                   {
                     "concept": "d7adae14-c386-49cc-8f7c-765d8ceec566",
-                    "label": "Persistent fever (Temperature > 37.5\u00b0C)",
+                    "label": "Persistent fever (Temperature > 37.5°C)",
                     "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
                   },
                   {
@@ -204,11 +205,9 @@
             }
           ]
         },
-        
-        
         {
           "label": "Family Planning Status",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Family planning status:",
@@ -233,7 +232,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "age < 15 || sex !=='F' || visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+                "hideWhenExpression": "age < 15 || sex !== 'F'"
               }
             },
             {
@@ -292,7 +291,7 @@
               },
               "validators": [],
               "hide": {
-                "hideWhenExpression": " sex !=='F'|| age < 15|| fPlanning !== 'a898bcfe-1350-11df-a1f1-0026b9348838'  && fPlanning !== '0037707e-421b-44f5-88f5-e8a032169c3b'"
+                "hideWhenExpression": "sex !== 'F' || age < 15 || (fPlanning !== 'a898bcfe-1350-11df-a1f1-0026b9348838' && fPlanning !== '0037707e-421b-44f5-88f5-e8a032169c3b')"
               }
             },
             {
@@ -342,7 +341,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": " age < 15 || sex !=='F'|| fPlanning !== '380674c9-a2ef-425f-8c49-db939631613b'"
+                "hideWhenExpression": "age < 15 || sex !== 'F' || fPlanning !== '380674c9-a2ef-425f-8c49-db939631613b'"
               }
             },
             {
@@ -354,7 +353,7 @@
               },
               "id": "otherFeMale",
               "hide": {
-                "hideWhenExpression": "isEmpty(FnotOnFp) && FnotOnFp !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838' || mEnoPauSe !=='a899b42e-1350-11df-a1f1-0026b9348838' || pregnancyIntention !=='a899b42e-1350-11df-a1f1-0026b9348838' || age < 15 || sex !=='F'"
+                "hideWhenExpression": "isEmpty(FnotOnFp) || !arrayContains(FnotOnFp, 'a8aaf3e2-1350-11df-a1f1-0026b9348838') || age < 15 || sex !== 'F'"
               }
             },
             {
@@ -380,14 +379,14 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "age < 15 || sex !=='M' || visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+                "hideWhenExpression": "age < 15 || sex !== 'M'"
               }
             },
             {
               "label": "If currently using family planning, or wants family planning, specify which method(s):",
               "type": "obs",
               "questionOptions": {
-                "rendering": "checkbox",
+                "rendering": "multiCheckbox",
                 "concept": "a894b1cc-1350-11df-a1f1-0026b9348838",
                 "answers": [
                   {
@@ -402,7 +401,7 @@
               },
               "validators": [],
               "hide": {
-                "hideWhenExpression": "isEmpty(MalefPlanning) || MalefPlanning === '380674c9-a2ef-425f-8c49-db939631613b' || age < 15 || sex !=='M'"
+                "hideWhenExpression": "isEmpty(MalefPlanning) || MalefPlanning === '380674c9-a2ef-425f-8c49-db939631613b' || age < 15 || sex !== 'M'"
               },
               "id": "MalefpMethod"
             },
@@ -425,7 +424,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "MalefPlanning !== '380674c9-a2ef-425f-8c49-db939631613b' || age < 15 || sex !=='M'"
+                "hideWhenExpression": "MalefPlanning !== '380674c9-a2ef-425f-8c49-db939631613b' || age < 15 || sex !== 'M'"
               }
             },
             {
@@ -437,14 +436,14 @@
               },
               "id": "otheRmaLe",
               "hide": {
-                "hideWhenExpression": "isEmpty(notOnFpMale) && notOnFpMale !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838' || age < 15 || sex !=='M'"
+                "hideWhenExpression": "isEmpty(notOnFpMale) || notOnFpMale !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838' || age < 15 || sex !== 'M'"
               }
             }
           ]
         },
-         {
+        {
           "label": "Current Lifestyle",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Tobacco use:",
@@ -544,18 +543,14 @@
           ]
         }
       ]
-    }
-        
-      ]
     },
     {
       "label": "Patient Examination",
       "sections": [
         {
           "label": "General Examination Findings",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
-          
             {
               "label": "General examination notes:",
               "type": "obs",
@@ -565,16 +560,13 @@
                 "rendering": "textarea",
                 "rows": 3
               },
-              "validators": [],
-              "hide": {
-                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
-              }
+              "validators": []
             }
           ]
         },
         {
           "label": "System Examination",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Finding(s) on systems review?",
@@ -593,9 +585,6 @@
                     "label": "Abnormal"
                   }
                 ]
-              },
-              "hide": {
-                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
               }
             },
             {
@@ -744,16 +733,16 @@
         },
         {
           "label": "Impression",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Impression",
-              "required": "true",
+              "required": true,
               "id": "clinicalDiagnosisId",
               "type": "diagnosis",
               "questionOptions": {
                 "rendering": "repeating",
-                "min": "1",
+                "min": 1,
                 "dataSource": "diagnoses",
                 "rank": 1,
                 "datasource": {
@@ -762,16 +751,13 @@
                     "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
                   }
                 }
-              },
-              "hide": {
-                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
         },
         {
           "label": "Investigations",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Lab Order",
@@ -780,9 +766,6 @@
                 "rendering": "workspace-launcher",
                 "buttonLabel": "Lab order",
                 "workspaceName": "add-lab-order"
-              },
-              "hide": {
-                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
               }
             },
             {
@@ -795,31 +778,27 @@
                 "additionalProps": {
                   "orderTypeUuid": "8caa332c-efe4-4025-8b18-3398328e1323"
                 }
-              },
-              "hide": {
-                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
               }
             }
           ]
         }
       ]
     },
-   
     {
       "label": "Patient Management",
       "sections": [
         {
           "label": "Diagnosis",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Primary diagnosis:",
-              "required": "true",
+              "required": true,
               "id": "finalDiagnosisId",
               "type": "diagnosis",
               "questionOptions": {
                 "rendering": "repeating",
-                "min": "1",
+                "min": 1,
                 "dataSource": "diagnoses",
                 "rank": 2,
                 "datasource": {
@@ -830,14 +809,11 @@
                 }
               }
             }
-           
-            
           ]
         },
-       
         {
           "label": "Treatment/Management Plan",
-          "isExpanded": "true",
+          "isExpanded": true,
           "questions": [
             {
               "label": "Prescribe Drug(s):",
@@ -884,7 +860,6 @@
                     "concept": "e609e8e7-12e0-45d0-a92b-ed044de21a3d",
                     "label": "Refer"
                   }
-                  
                 ]
               }
             },
@@ -905,11 +880,11 @@
                   "required": true,
                   "questionOptions": {
                     "rendering": "radio",
-                    "required": true,
                     "concept": "ce085d74-323c-4c9a-9fdf-051de81dd020",
                     "answers": [
                       {
-                        "concept": "77eafb3f-58d3-4397-a6dc-d2c06e9062f3"
+                        "concept": "77eafb3f-58d3-4397-a6dc-d2c06e9062f3",
+                        "label": "Admit"
                       }
                     ]
                   },
@@ -1036,7 +1011,6 @@
                 "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
               }
             },
-           
             {
               "label": "Referred to?",
               "type": "obs",
@@ -1056,7 +1030,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+                "hideWhenExpression": "outcomePatient !== 'e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
               }
             },
             {
@@ -1068,7 +1042,7 @@
                 "rendering": "textarea"
               },
               "hide": {
-                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+                "hideWhenExpression": "outcomePatient !== 'e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
               }
             },
             {
@@ -1080,7 +1054,7 @@
                 "rendering": "encounterLocation"
               },
               "hide": {
-                "hideWhenExpression": "referralTo !=='ab396b67-273c-4c97-9f90-f858d79b13b1'"
+                "hideWhenExpression": "referralTo !== 'ab396b67-273c-4c97-9f90-f858d79b13b1'"
               }
             },
             {
@@ -1167,7 +1141,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "outcomePatient !=='48155468-0e21-401a-87f5-d037ae0e8db0'"
+                "hideWhenExpression": "outcomePatient !== '48155468-0e21-401a-87f5-d037ae0e8db0'"
               }
             }
           ]
