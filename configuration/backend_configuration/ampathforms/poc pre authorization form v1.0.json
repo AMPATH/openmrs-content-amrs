@@ -833,7 +833,7 @@
                 "datasource": {
                   "name": "endpoint",
                   "config": {
-                    "endpointUrl": "https://kibana.ampath.or.ke/openmrs/etl/providers/licensed",
+                    "endpointUrl": "/openmrs/etl/providers/licensed",
                     "labelKey": "display",
                     "valueKey": "provider_national_id"
                   }
