@@ -92,7 +92,6 @@
                     "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
                     "label": "Referred from CHU"
                   }
-                  
                 ]
               },
               "hide": {
@@ -1817,7 +1816,7 @@
               "type": "diagnosis",
               "questionOptions": {
                 "rendering": "repeating",
-                "min":"1",
+                "min": "1",
                 "dataSource": "diagnoses",
                 "rank": 2,
                 "datasource": {
@@ -2337,16 +2336,16 @@
                 ]
               }
             },
-           {
+            {
               "type": "obsGroup",
               "id": "inpatientDispositionConstruct",
               "questionOptions": {
                 "concept": "9ceedfb7-60e4-42ce-a11e-f2dbabc82112",
                 "rendering": "group"
               },
-               "hide": {
-                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
-                  },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              },
               "questions": [
                 {
                   "id": "disposition",
@@ -2443,8 +2442,8 @@
                 ]
               },
               "hide": {
-                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
-                  }
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
             },
             {
               "id": "admitCategory",
@@ -2470,8 +2469,8 @@
                 ]
               },
               "hide": {
-                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
-                  }
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
             },
             {
               "label": "Admission instructions:",
@@ -2482,10 +2481,10 @@
                 "rendering": "textarea"
               },
               "hide": {
-                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
-                  }
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
             },
-             {
+            {
               "label": "Transfer to mortuary/funeral home:",
               "type": "obs",
               "required": true,
@@ -2514,7 +2513,6 @@
                 "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== 'a89335d6-1350-11df-a1f1-0026b9348838'"
               }
             },
-           
             {
               "label": "Referred to?",
               "type": "obs",
@@ -2561,7 +2559,6 @@
                 "hideWhenExpression": "referralTo !=='ab396b67-273c-4c97-9f90-f858d79b13b1'"
               }
             },
-            
             {
               "label": "Department transferred to:",
               "type": "obs",
