@@ -182,7 +182,7 @@
                 "answers": [
                   {
                     "concept": "138ecb0a-0ae2-47c6-971c-0bc16429646d",
-                    "label": "neurological disorders"
+                    "label": "Neurological disorders"
                   },
                   {
                     "concept": "11FD9002-E707-4636-A2FA-B607D77ED544",
@@ -419,7 +419,7 @@
                 "rendering": "multiCheckbox",
                 "answers": [
                   {
-                    "concept": "1d7f24e71-36ce-4766-9348-239a7838ed52",
+                    "concept": "d7f24e71-36ce-4766-9348-239a7838ed52",
                     "label": "Therapeutic exercise"
                   },
                   {
