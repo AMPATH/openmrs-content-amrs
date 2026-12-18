@@ -16,17 +16,17 @@
           "isExpanded": true,
           "questions": [
             {
-              "label": "Visit date:",
+              "label": "Date:",
               "type": "encounterDatetime",
-              "required": true,
-              "id": "encounterDate",
+              "required": "true",
               "questionOptions": {
                 "rendering": "date"
               },
+              "id": "encDate",
               "validators": [
                 {
                   "type": "date",
-                  "allowFutureDates": false
+                  "allowFutureDates": "false"
                 }
               ]
             },
