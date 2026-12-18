@@ -18,15 +18,15 @@
             {
               "label": "Date of surgery:",
               "type": "encounterDatetime",
-              "required": true,
-              "id": "encounterDate",
+              "required": "true",
               "questionOptions": {
                 "rendering": "date"
               },
+              "id": "encDate",
               "validators": [
                 {
                   "type": "date",
-                  "allowFutureDates": false
+                  "allowFutureDates": "false"
                 }
               ]
             },
