@@ -1,0 +1,9 @@
+Uuid,Void/Retire,Name,Description,View privilege,Edit privilege,_order:1000
+717c39dc-f1fb-51ba-850f-470f51e460f1,,Anaesthesia Record,Intra-operative anaesthesia record: one encounter per operation,,,
+1a9b47b3-4017-54ca-93c2-c91dd4222623,,Surgical Time Out,"WHO Surgical Safety Checklist Time Out, before skin incision",,,
+38bf5f0b-0e08-5529-8d89-1a2a4a3a90f1,,Consent for Surgery,Consent for surgery and anaesthesia,,,
+9aefb845-1ce9-5b4c-8f03-a59ec72013ab,,Recovery Room Record,Post-anaesthesia recovery room (PACU) record,,,
+77f50cb7-e2bd-523a-b5c2-25b18cf790e6,,Theatre Specimens,Specimens sent from theatre for histology and other tests,,,
+e3ede98f-0541-5688-9174-00760704b2f2,,Surgical Complication,"Complication or adverse event after surgery, with return to theatre",,,
+b4d1e6d4-929c-58ba-b4e8-45ab5d98d987,,Blood Transfusion,Blood product transfusion with bedside checks and reactions,,,
+6aa8bb36-50ba-5b50-bacf-760dc44fc384,,Surgical Site Infection Follow-up,Surveillance for surgical site infection after surgery,,,
